@@ -29,7 +29,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="relative z-50 w-full border-b border-border bg-background text-foreground transition-colors duration-300">
+    <header className="fixed z-50 w-full border-b border-border bg-background text-foreground transition-colors duration-300">
       <nav className="relative mx-auto flex min-h-[88px] w-full max-w-[1920px] items-center justify-between gap-4 px-5 py-7 sm:px-8 md:px-12 lg:px-16 xl:px-20 2xl:px-[260px]">
         {/* Logo */}
         <Link
