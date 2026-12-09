@@ -12,56 +12,77 @@ const socialLinks = [
 
 export default function HeroMain() {
   return (
-    <section className="relative flex min-h-[960px] w-full flex-col items-center overflow-hidden border-x bg-background pt-[96px] text-foreground transition-colors duration-300">
+    <section className="relative  flex min-h-[890px] w-full flex-col items-center overflow-hidden border-x bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
       {/* Top Gradient */}
-      <div className="absolute inset-x-0 top-0 h-[80px] bg-linear-to-r from-[#FF8A3D] via-[#FFB36B] to-[#FF8A3D]" />
+      <div className="absolute inset-x-0  top-0 z-10 h-[10px] bg-linear-to-r from-[#FF8A3D] via-[#FFB36B] to-[#FF8A3D]" />
 
-      {/* Main Container */}
-      <div className="relative isolate grid min-h-[650px] w-full max-w-[1920px] grid-cols-1 gap-10 overflow-hidden px-5 sm:px-8 md:px-12 lg:grid-cols-[minmax(0,654px)_minmax(0,730px)] lg:gap-4 lg:px-16 xl:px-20 2xl:px-[260px]">
-        {/* Background Image */}
-        <Image
-          src="/images/hero-main-bg.png"
-          alt="Hero background"
-          fill
-          priority
-          sizes="(min-width: 1920px) 1400px, 100vw"
-          className="pointer-events-none z-0 object-cover"
+      {/* Main Container - 1920px */}
+      <div className="relative isolate min-h-[890px] w-full max-w-[1920px] overflow-hidden bg-[#141212] px-5 pt-[35px] sm:px-8 md:px-12 lg:px-0">
+        {/* Background Image & Overlay Wrapper */}
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          {/* Background Image */}
+          <Image
+            src="/images/hero-main-bg.png"
+            alt="Hero background"
+            fill
+            priority
+            sizes="100vw"
+            className="h-full w-full object-cover object-center opacity-100"
+          />
+
+          {/* Light Vertical Gradient */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(20, 17, 17, 0.15) 0%, rgba(20, 17, 17, 0.05) 25%, rgba(20, 17, 17, 0.08) 75%, rgba(20, 17, 17, 0.35) 100%)",
+            }}
+          />
+        </div>
+        {/* Top Left & Right Overlay */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: `
+      radial-gradient(ellipse at top left, rgba(20, 17, 17, 0.75) 0%, transparent 75%),
+      radial-gradient(ellipse at top right, rgba(20, 17, 17, 0.75) 0%, transparent 75%)
+    `,
+          }}
         />
 
-        {/* Linear Gradient Overlay */}
-        <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgba(35,31,32,0)_43.65%,#231F20_90.47%)]" />
-
-        <div className="relative z-[2] grid h-[754px] w-[1400px] grid-cols-2 gap-4">
+        {/* Content Container - 1400px */}
+        <div className="relative z-[2] mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-10 lg:grid-cols-[654px_730px] lg:gap-4">
           {/* Left Section */}
-          <div className="relative z-10 flex h-[754px] w-full flex-col justify-center lg:w-[654px]">
+          <div className="relative z-10 flex min-h-[500px] w-full flex-col justify-center lg:h-[754px] lg:min-h-0 lg:w-[654px]">
             {/* Label */}
             <p className="mb-1 text-[16px] font-semibold tracking-[2px] text-[#FF8A3D]">
-              WORLD'S #1 SMM PANEL
+              WORLD&apos;S #1 SMM PANEL
             </p>
 
-            <h1 className="font-[family-name:var(--font-poetsen-one)] text-[48px] leading-[120%] font-normal text-foreground">
-              World's Best and <br />
+            {/* Heading */}
+            <h1 className="font-[family-name:var(--font-poetsen-one)] text-[clamp(32px,3.33vw,48px)] leading-[120%] font-normal text-white">
+              World&apos;s Best and <br />
               <span className="text-[#FF8A3D]">Cheapest SMM Panel</span>
               <br />
               Services Provider
             </h1>
 
             {/* Description */}
-            <p className="mt-2 max-w-[620px] text-[16px] leading-[1.6] text-muted-foreground sm:text-[18px]">
+            <p className="mt-2 max-w-[620px] text-[16px] leading-[1.6] text-white/70 sm:text-[18px]">
               4,562+ services across 12 platforms. 2.4M+ orders delivered.
-              Starting at <br /> $0.01/1K. Orders begin in 1 minute.
+              Starting at $0.01/1K. Orders begin in 1 minute.
             </p>
 
             {/* Special Offer */}
-            <p className="mt-2 text-[16px] font-medium text-foreground sm:text-[18px]">
+            <p className="mt-2 text-[16px] font-medium text-white sm:text-[18px]">
               <span className="text-[#FF8A3D]">Special Offer:</span> Deposit
               $100 and get a 5% Bonus instantly.
             </p>
 
             {/* Buttons */}
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <button className="relative flex h-[56px] w-[206px] items-center justify-center gap-2 overflow-hidden rounded-[12px] border border-[#FE6511]/50 bg-linear-to-b from-[#FF8A3D] to-[#FE6511] px-6 py-3 text-[16px] font-semibold text-black shadow-[0px_4px_4px_0px_#FF8A3D29,0px_24.72px_32.26px_0px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB]">
-                {/* Background Image */}
+              {/* Sign In */}
+              <button className="relative flex h-[56px] w-[206px] items-center justify-center gap-2 overflow-hidden rounded-[12px] border border-[#FE6511]/50 bg-linear-to-b from-[#FF8A3D] to-[#FE6511] px-6 py-2 text-[16px] font-semibold text-black shadow-[0px_4px_4px_0px_#FF8A3D29,0px_24.72px_32.26px_0px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB]">
                 <span
                   className="pointer-events-none absolute inset-0 bg-[url('/images/button-hero-bg.png')] bg-cover bg-center opacity-40 mix-blend-plus-lighter"
                   aria-hidden="true"
@@ -70,8 +91,9 @@ export default function HeroMain() {
                 <span className="relative z-10 text-white">Sign In</span>
               </button>
 
-              <button className="relative h-[56px] w-[200px] rounded-[12px] bg-[linear-gradient(152.14deg,rgba(253,245,166,0.7)_9.96%,rgba(255,138,61,0.7)_100%)] p-px">
-                <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[11px] bg-background px-6 py-3 font-semibold text-foreground">
+              {/* Create Account */}
+              <button className="relative h-[56px] w-[200px] rounded-[12px] bg-[linear-gradient(152.14deg,rgba(253,245,166,0.45)_9.96%,rgba(255,138,61,0.45)_100%)] p-px">
+                <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[11px] bg-[#1C1817] px-6 py-3 font-semibold text-white">
                   <span className="pointer-events-none absolute inset-0 bg-[url('/images/button-hero-bg.png')] bg-cover bg-center opacity-40 mix-blend-plus-lighter" />
                   <span className="relative z-10">Create An Account</span>
                 </span>
@@ -80,15 +102,14 @@ export default function HeroMain() {
           </div>
 
           {/* Right Section */}
-          {/* Hero Image */}
-          <div className="relative h-[754px] w-[730px] shrink-0">
+          <div className="relative mx-auto h-[520px] w-full max-w-[730px] shrink-0 sm:h-[650px] lg:mx-0 lg:h-[754px] lg:w-[730px]">
             {/* Moon Background */}
             <Image
               src="/images/bg-moon.png"
               alt="Moon background"
               width={707}
               height={707}
-              className="absolute left-[38px] top-[116px] z-0 h-[707px] w-[707px]"
+              className="absolute left-1/2 top-[5%] z-0 h-auto w-[min(97%,707px)] -translate-x-1/2 lg:left-[38px] lg:top-[116px] lg:h-[707px] lg:w-[707px] lg:translate-x-0"
             />
 
             {/* Dashboard */}
@@ -97,11 +118,11 @@ export default function HeroMain() {
               alt="Dashboard"
               width={287}
               height={185}
-              className="absolute left-3 top-[455px] z-20 h-[195px] w-[297px] rotate-[-13.88deg]"
+              className="absolute left-0 top-[58%] z-20 h-auto w-[40%] rotate-[-13.88deg] sm:w-[297px] lg:left-3 lg:top-[455px] lg:h-[195px] lg:w-[297px]"
             />
 
             {/* Creative Professional */}
-            <div className="absolute left-[168px] top-20 z-30 h-[650px] w-[480px] overflow-hidden [clip-path:ellipse(100%_95%_at_50%_0%)]">
+            <div className="absolute left-1/2 top-[8%] z-30 h-[80%] w-[66%] -translate-x-1/2 overflow-hidden [clip-path:ellipse(100%_95%_at_50%_0%)] lg:left-[168px] lg:top-20 lg:h-[650px] lg:w-[480px] lg:translate-x-0">
               <Image
                 src="/images/creative-profession.png"
                 alt="Creative professional"
@@ -117,26 +138,26 @@ export default function HeroMain() {
               alt="Bar graph"
               width={503}
               height={503}
-              className="absolute left-[252px] top-[232px] z-40 h-[503px] w-[510px]"
+              className="absolute left-[32%] top-[32%] z-40 h-auto w-[60%] lg:left-[252px] lg:top-[232px] lg:h-[503px] lg:w-[510px]"
             />
 
             {/* Inforisen Text */}
-            <div className="absolute left-[258px] top-[600px] z-50 flex h-[68px] w-[270px] items-center justify-center gap-[10px] rounded-[20px] bg-white/[8%] px-[28px] py-[20px]">
-              <span className="font-[family-name:var(--font-inter)] text-[28px] leading-[100%] font-bold tracking-[0.02em] text-white">
+            <div className="absolute bg-[#FF8A3D]/50 left-1/2 top-[80%] z-[90] flex h-[55px] w-[220px] -translate-x-1/2 items-center justify-center gap-[10px] rounded-[20px] px-4 lg:left-[258px] lg:top-[590px] lg:h-[68px] lg:w-[270px] lg:translate-x-0 lg:px-[28px]">
+              <span className="font-[var(--font-inter)] text-[28px] text-white">
                 Inforisen
               </span>
             </div>
 
-            {/* Social Media Section */}
-            <div className="absolute bottom-0 left-[165px] z-50 flex h-[108px] w-[490px] items-center justify-center gap-2 rounded-4xl bg-white/[20%]">
+            {/* Social Media */}
+            <div className="absolute bottom-0 left-1/2 z-50 flex h-[80px] w-[90%] -translate-x-1/2 items-center justify-center gap-2 rounded-4xl bg-white/[6%] sm:h-[108px] lg:left-[165px] lg:h-[108px] lg:w-[450px] lg:translate-x-0">
               {socialLinks.map((social) => (
                 <Image
                   key={social.alt}
                   src={social.src}
                   alt={social.alt}
-                  width={70}
-                  height={70}
-                  className="h-[70px] w-[70px] object-contain"
+                  width={80}
+                  height={80}
+                  className="h-auto w-[13%] max-w-[70px] object-contain"
                 />
               ))}
             </div>
