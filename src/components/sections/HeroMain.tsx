@@ -39,17 +39,6 @@ export default function HeroMain() {
             }}
           />
         </div>
-        {/* Top Left & Right Overlay */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `
-      radial-gradient(ellipse at top left, rgba(20, 17, 17, 0.75) 0%, transparent 75%),
-      radial-gradient(ellipse at top right, rgba(20, 17, 17, 0.75) 0%, transparent 75%)
-    `,
-          }}
-        />
-
         {/* Content Container - 1400px */}
         <div className="relative z-[2] mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-10 lg:grid-cols-[654px_730px] lg:gap-4">
           {/* Left Section */}

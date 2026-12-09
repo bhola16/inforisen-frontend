@@ -1,191 +1,229 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { Poetsen_One } from "next/font/google";
-import { Geist } from "next/font/google";
 
-const poetsenOne = Poetsen_One({
-  weight: "400",
-  subsets: ["latin"],
-});
-
-const geist = Geist({
-  subsets: ["latin"],
-});
-
-const socialLinks = [
-  { name: "Facebook", src: "/images/facebook.png" },
-  { name: "Instagram", src: "/images/instagram.png" },
-  { name: "LinkedIn", src: "/images/linkdin.png" },
-  { name: "Spotify", src: "/images/spotify.png" },
-  { name: "Telegram", src: "/images/telegram.png" },
-  { name: "TikTok", src: "/images/tiktok.png" },
+const stats = [
+  {
+    title: "Total Active Users",
+    value: "13,485",
+    icon: "/images/herostats/total-active-users.png",
+  },
+  {
+    title: "Total Services",
+    value: "4,298",
+    icon: "/images/herostats/total-services.png",
+  },
+  {
+    title: "Total Users",
+    value: "13,590",
+    icon: "/images/herostats/total-users.png",
+  },
+  {
+    title: "Total Orders",
+    value: "13,90,199",
+    icon: "/images/herostats/total-orders.png",
+  },
+  {
+    title: "Total Completed Orders",
+    value: "11,09,869",
+    icon: "/images/herostats/total-completed-orders.png",
+  },
+  {
+    title: "Total Ticket",
+    value: "10,561",
+    icon: "/images/herostats/total-tickets.png",
+  },
 ];
 
-export default function HeroMain() {
+export default function HeroStats() {
   return (
-    <section
-      className={`${geist.className} relative isolate mx-auto min-h-[873px] w-full max-w-[1920px] overflow-hidden bg-[#231F20] text-white lg:min-h-[960px]`}>
-      {/* Main background */}
-      <Image
-        src="/images/hero-main-bg.png"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="absolute inset-0 -z-20 object-cover object-center"
-      />
+    <section className="relative flex w-full flex-col items-center overflow-hidden bg-black pb-20 text-white sm:pb-[100px] lg:pb-[150px]">
+      {/* First Container - Global Leader in SMM */}
+      <div className="relative flex min-h-[395px] w-full max-w-[1920px] items-center justify-center px-5 py-14 sm:px-8 md:px-12 lg:min-h-[395px] lg:py-[80px]">
+        {/* Content Container - 1660px */}
+        <div className="relative h-[330px] w-full max-w-[1660px] py-[72px]">
+          {/* Bottom Left Star */}
+          <Image
+            src="/images/herostats/star.png"
+            alt=""
+            width={18}
+            height={18}
+            className="pointer-events-none absolute bottom-0 left-0 z-0 h-auto w-[18px] opacity-80"
+          />
 
-      {/* Background overlay */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/30 via-transparent to-black/20" />
+          {/* Right Star */}
+          <Image
+            src="/images/herostats/star.png"
+            alt=""
+            width={18}
+            height={18}
+            className="pointer-events-none absolute right-0 top-[25%] z-0 h-auto w-[18px] opacity-80"
+          />
 
-      {/* Main content: 1400px */}
-      <div className="relative mx-auto flex w-full max-w-[1400px] items-center px-5 pb-12 pt-16 sm:px-8 lg:min-h-[960px] lg:px-0 lg:py-0">
-        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[654px_730px] lg:gap-4">
-          {/* LEFT SIDE */}
-          <div className="relative z-40 flex w-full items-center lg:h-[754px]">
-            <div className="w-full max-w-[654px]">
-              {/* Label */}
-              <div className="mb-[14px] flex h-[28px] w-fit items-center rounded-[7px] border border-[#A75E30]/70 bg-[#201815]/90 px-[13px]">
-                <span className="text-[11px] font-medium tracking-[1.2px] text-[#FF914D]">
-                  World&apos;s #1 SMM PANEL
+          {/* Top Star */}
+          <Image
+            src="/images/herostats/star.png"
+            alt=""
+            width={18}
+            height={18}
+            className="pointer-events-none absolute left-[52%] top-0 z-0 h-auto w-[18px] opacity-80"
+          />
+
+          {/* Main Content Container - 1400px */}
+          <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10 2xl:grid-cols-[585px_585px] 2xl:justify-between 2xl:gap-0">
+            {/* Left Content */}
+            <div className="flex w-full min-w-0 flex-col items-start">
+              {/* Badge */}
+              <div className="relative inline-flex">
+                <span className="inline-flex rounded-md border border-[#FF8A3D]/25 bg-[#1A130F] px-3 py-1 text-[12px] font-medium tracking-wide text-[#E08A52]">
+                  Global Leader in SMM
                 </span>
+
+                <Image
+                  src="/images/herostats/star.png"
+                  alt=""
+                  width={15}
+                  height={15}
+                  className="pointer-events-none absolute -bottom-1 -left-3 z-0 h-auto w-[15px] rotate-[5deg] opacity-80"
+                />
               </div>
 
               {/* Heading */}
-              <h1
-                className={`${poetsenOne.className} max-w-[600px] text-[clamp(34px,3.1vw,48px)] leading-[1.2]`}>
-                World&apos;s Best and
-                <span className="block text-[#FF8A3D]">Cheapest SMM Panel</span>
-                <span className="block">Services Provider</span>
-              </h1>
+              <h2 className="mt-3 font-[family-name:var(--font-poetsen-one)] text-[32px] leading-[1.2] text-[#FF8A3D] sm:text-[34px]">
+                #1 Global Growth Platform
+              </h2>
 
               {/* Description */}
-              <div className="mt-[18px] max-w-[570px] space-y-[10px] text-[15px] leading-[1.55] text-[#E0DEDE]">
-                <p>
-                  4,562+ services across 12 platforms. 2.4M+ orders delivered.
-                  Starting at $0.01/1K. Orders begin in 1 minute.
+              <p className="mt-3 max-w-[460px] text-[20px] font-semibold leading-[1.35] text-white sm:text-[26px]">
+                Join us today, and let&apos;s take your social media expertise
+                to the next{" "}
+                <span className="relative inline-block">
+                  level!
+                  <Image
+                    src="/images/herostats/star.png"
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="pointer-events-none absolute left-1.5 top-full z-0 h-auto w-[40px] -translate-y-1/2 opacity-60"
+                  />
+                </span>
+              </p>
+            </div>
+
+            {/* Right Content */}
+            <div className="flex min-h-[96px] w-full max-w-[530px] min-w-0 flex-col items-start gap-5">
+              <p className="w-full text-[16px] leading-[1.7] text-white/75">
+                We started as a wholesale SMM panel built for resellers. We grew
+                into a platform trusted by creators, agencies, and brands across
+                20+ countries, with one dashboard, fast delivery, and pricing{" "}
+                <span className="relative inline-block">
+                  that
+                  <Image
+                    src="/images/herostats/star.png"
+                    alt=""
+                    width={30}
+                    height={30}
+                    className="pointer-events-none absolute bottom-[-15px] left-1/2 z-0 h-auto w-[30px] -translate-x-1/2 opacity-70"
+                  />
+                </span>{" "}
+                actually leaves room for profit.
+              </p>
+
+              {/* Get In Touch Button */}
+              <div className="relative inline-flex flex-col items-center">
+                <button
+                  type="button"
+                  className="group inline-flex h-[44px] shrink-0 items-center justify-center gap-2 rounded-[10px] border border-[#FFB36B] bg-gradient-to-b from-[#FFAD70] to-[#F66F28] px-5 text-[13px] font-semibold text-white shadow-[0_8px_24px_rgba(255,138,61,0.35)] transition hover:brightness-110">
+                  <span>Get In Touch</span>
+                  <ArrowUpRight
+                    size={16}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </button>
+
+                <Image
+                  src="/images/herostats/star.png"
+                  alt=""
+                  width={30}
+                  height={30}
+                  className="pointer-events-none absolute left-1/2 bottom-[-15px] z-0 h-auto w-[30px] -translate-x-1/2 opacity-70"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Second Container - Statistics */}
+      <div className="relative flex min-h-[500px] w-full max-w-[1920px] items-center justify-center overflow-hidden px-5 py-12 sm:px-8 md:px-12 lg:min-h-[672px] lg:py-[76px]">
+        {/* Left Edge Star Image */}
+        <Image
+          src="/images/herostats/star-left.png"
+          alt=""
+          width={670}
+          height={720}
+          className="pointer-events-none absolute left-0 top-1/2 z-0 h-auto w-[200px] -translate-y-1/2 object-contain object-left sm:w-[320px] md:w-[420px] lg:w-[520px] 2xl:w-[670px]"
+        />
+
+        {/* Right Edge Star Image */}
+        <Image
+          src="/images/herostats/star-right.png"
+          alt=""
+          width={670}
+          height={720}
+          className="pointer-events-none absolute right-0 top-1/2 z-0 h-auto w-[200px] -translate-y-1/2 object-contain object-right sm:w-[320px] md:w-[420px] lg:w-[520px] 2xl:w-[670px]"
+        />
+
+        {/* Inner Stats & Button Container - 1400px */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1401px] flex-col items-center gap-10 sm:gap-[60px] lg:min-h-[519px]">
+          {/* Stats Cards Grid */}
+          <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[31px] 2xl:grid-cols-4">
+            {stats.map((stat, index) => (
+              <div
+                key={stat.title}
+                className={`group relative flex h-[186px] w-full min-w-0 flex-col items-center justify-center overflow-hidden rounded-[12px] border border-[#68442D]/70 bg-[#171514]/95 px-4 shadow-[inset_0_1px_5px_rgba(255,255,255,0.04)] transition duration-300 hover:border-[#FF8A3D] ${
+                  index === 4
+                    ? "2xl:col-start-2"
+                    : index === 5
+                      ? "2xl:col-start-3"
+                      : ""
+                }`}>
+                {/* Card Orange Glow */}
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(255,138,61,0.35),transparent_55%)] opacity-80 transition group-hover:opacity-100" />
+
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(255,138,61,0.25),transparent_50%)]" />
+
+                {/* Card Icon */}
+                <Image
+                  src={stat.icon}
+                  alt=""
+                  width={50}
+                  height={50}
+                  className="relative z-10 mb-3 h-[36px] w-[36px] object-contain"
+                />
+
+                {/* Card Title */}
+                <p className="relative z-10 text-center text-[16px] font-medium text-white/70 sm:text-[18px]">
+                  {stat.title}
                 </p>
 
-                <p>Special Offer: Deposit $100 and get a 5% Bonus instantly.</p>
+                {/* Card Value */}
+                <p className="relative z-10 mt-1 text-center text-[26px] font-bold leading-tight text-[#FF8A3D] sm:text-[24px]">
+                  {stat.value}
+                </p>
               </div>
-
-              {/* Buttons */}
-              <div className="mt-[34px] flex flex-wrap gap-[18px]">
-                {/* Sign In */}
-                <Link
-                  href="/sign-in"
-                  className="flex h-[56px] w-[206px] items-center justify-center gap-[9px] rounded-[10px] border border-white/80 text-[15px] font-semibold text-white shadow-[inset_0_0_12px_rgba(255,255,255,0.65),0_5px_24px_rgba(255,111,37,0.35)] transition hover:brightness-110"
-                  style={{
-                    backgroundImage:
-                      "radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.5), transparent 65%), linear-gradient(110deg,#FE6511,#FF8A3D), url('/images/button-hero-bg.png')",
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                  }}>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    className="h-[15px] w-[15px]"
-                    aria-hidden="true">
-                    <rect x="5" y="10" width="14" height="11" rx="2" />
-                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                  </svg>
-                  Sign In
-                </Link>
-
-                {/* Create Account */}
-                <Link
-                  href="/sign-up"
-                  className="h-[56px] w-[206px] rounded-[10px] p-[1px] transition hover:brightness-125"
-                  style={{
-                    background: "linear-gradient(110deg,#FDF5A6,#FF8A3D)",
-                  }}>
-                  <span
-                    className="flex h-full w-full items-center justify-center rounded-[9px] text-[15px] font-semibold text-white"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(rgba(10,10,10,.3),rgba(10,10,10,.3)),url('/images/button-hero-bg.png')",
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                    }}>
-                    Create An Account
-                  </span>
-                </Link>
-              </div>
-            </div>
+            ))}
           </div>
 
-          {/* RIGHT SIDE: 730 × 754 */}
-          <div className="relative mx-auto aspect-[730/754] w-full max-w-[730px] overflow-visible lg:mx-0 lg:h-[754px] lg:aspect-auto">
-            {/* 1. Moon background */}
-            <Image
-              src="/images/bg-moon.png"
-              alt=""
-              width={517}
-              height={517}
-              priority
-              className="absolute bottom-[64px] left-1/2 z-0 h-auto w-[70.82%] -translate-x-1/2 object-contain"
+          {/* Starting Prices Button */}
+          <button
+            type="button"
+            className="group inline-flex h-[56px] w-full max-w-[270px] shrink-0 items-center justify-center gap-2 rounded-[11px] border border-[#FFB36B] bg-gradient-to-b from-[#FFAD70] to-[#F66F28] text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(255,138,61,0.4)] transition hover:brightness-110">
+            <span>Starting Prices</span>
+            <ArrowUpRight
+              size={17}
+              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
-
-            {/* 2. Dashboard */}
-            <Image
-              src="/images/dashboard-image.png"
-              alt="Analytics dashboard"
-              width={288}
-              height={188}
-              className="absolute left-[3.5%] top-[49%] z-10 h-auto w-[39.38%] object-contain"
-            />
-
-            {/* 3. Creative professional */}
-            <Image
-              src="/images/creative-profession.png"
-              alt="Digital marketing professional"
-              width={510}
-              height={601}
-              priority
-              className="absolute bottom-[90px] right-[12%] z-20 h-auto w-[62%] object-contain"
-            />
-
-            {/* 4. Bar graph */}
-            <Image
-              src="/images/bg-bargraph.png"
-              alt=""
-              width={503}
-              height={503}
-              className="absolute bottom-[65px] right-[1%] z-30 h-auto w-[68.9%] object-contain"
-            />
-
-            {/* 5. Inforisen + Social media */}
-            <div className="absolute bottom-0 right-0 z-40 flex w-full flex-col items-center">
-              {/* Inforisen text: transparent background */}
-              <div className="relative z-10 -mb-[34px] flex h-[68px] w-[319px] max-w-[85%] shrink-0 items-center justify-center">
-                <span className="text-[28px] font-bold leading-none tracking-[0.02em] text-white">
-                  Inforisen
-                </span>
-              </div>
-
-              {/* Social media panel */}
-              <div className="flex aspect-[542/128] w-full max-w-[542px] items-center justify-center rounded-[17px] border border-white/[0.08] bg-white/[0.07] px-[10px] shadow-xl backdrop-blur-md">
-                <div className="flex w-full items-center justify-center gap-[8px]">
-                  {socialLinks.map((social) => (
-                    <div
-                      key={social.name}
-                      title={social.name}
-                      className="relative aspect-square w-[14.76%] shrink-0 transition-transform duration-200 hover:-translate-y-1">
-                      <Image
-                        src={social.src}
-                        alt={social.name}
-                        fill
-                        sizes="80px"
-                        className="object-contain"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          </button>
         </div>
       </div>
     </section>
