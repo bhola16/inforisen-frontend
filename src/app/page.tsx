@@ -1,4 +1,5 @@
 import Navbar from "@/components/layout/Navbar";
+import AffiliateChildPanel from "@/components/sections/AffiliateChildPanel ";
 import BlogSection from "@/components/sections/BlogSection";
 import Countries from "@/components/sections/CountryCard";
 import FAQSection from "@/components/sections/FAQSection";
@@ -16,18 +17,21 @@ export default function Home() {
   return (
     <main>
       <Navbar />
-      <HeroMain /> 
+      <HeroMain />
       <HeroStats />
       <PanelServices />
       <HowItWorks />
       <PaymentMethods />
+
+      <AffiliateChildPanel />
+
       <KeyFeatures />
       <Testimonials />
       <Countries />
       <FAQSection />
       <BlogSection />
       <PaymentGateways />
-      <Footer/>
+      <Footer />
     </main>
   );
 }
