@@ -36,9 +36,9 @@ const stats = [
 
 export default function HeroStats() {
   return (
-    <section className="relative flex w-full flex-col items-center overflow-hidden bg-black pb-20 text-white sm:pb-[100px] lg:pb-[150px]">
+    <section className="relative flex w-full flex-col items-center overflow-hidden bg-black text-white sm:pb-[30px] lg:pb-[70px]">
       {/* First Container - Global Leader in SMM */}
-      <div className="relative flex min-h-[395px] w-full max-w-[1920px] items-center justify-center px-5 py-14 sm:px-8 md:px-12 lg:min-h-[395px] lg:py-[80px]">
+      <div className="relative flex min-h-[395px] w-full max-w-[1920px] items-center justify-center px-5 py-1 sm:px-8 md:px-12 lg:min-h-[395px] lg:py-[80px]">
         {/* Content Container - 1660px */}
         <div className="relative h-[330px] w-full max-w-[1660px] py-[72px]">
           {/* Bottom Left Star */}

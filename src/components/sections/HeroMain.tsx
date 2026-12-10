@@ -2,12 +2,12 @@ import { LockKeyhole } from "lucide-react";
 import Image from "next/image";
 
 const socialLinks = [
-  { src: "/images/facebook.png", alt: "Facebook" },
-  { src: "/images/instagram.png", alt: "Instagram" },
-  { src: "/images/linkdin.png", alt: "LinkedIn" },
-  { src: "/images/spotify.png", alt: "Spotify" },
-  { src: "/images/telegram.png", alt: "Telegram" },
-  { src: "/images/tiktok.png", alt: "TikTok" },
+  { src: "/images/heromain/facebook.png", alt: "Facebook" },
+  { src: "/images/heromain/instagram.png", alt: "Instagram" },
+  { src: "/images/heromain/linkdin.png", alt: "LinkedIn" },
+  { src: "/images/heromain/spotify.png", alt: "Spotify" },
+  { src: "/images/heromain/telegram.png", alt: "Telegram" },
+  { src: "/images/heromain/tiktok.png", alt: "TikTok" },
 ];
 
 export default function HeroMain() {
@@ -22,7 +22,7 @@ export default function HeroMain() {
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           {/* Background Image */}
           <Image
-            src="/images/hero-main-bg.png"
+            src="/images/heromain/hero-main-bg.png"
             alt="Hero background"
             fill
             priority
@@ -94,7 +94,7 @@ export default function HeroMain() {
           <div className="relative mx-auto h-[520px] w-full max-w-[730px] shrink-0 sm:h-[650px] lg:mx-0 lg:h-[754px] lg:w-[730px]">
             {/* Moon Background */}
             <Image
-              src="/images/bg-moon.png"
+              src="/images/heromain/bg-moon.png"
               alt="Moon background"
               width={707}
               height={707}
@@ -103,7 +103,7 @@ export default function HeroMain() {
 
             {/* Dashboard */}
             <Image
-              src="/images/dashboard-image.png"
+              src="/images/heromain/dashboard-image.png"
               alt="Dashboard"
               width={287}
               height={185}
@@ -113,7 +113,7 @@ export default function HeroMain() {
             {/* Creative Professional */}
             <div className="absolute left-1/2 top-[8%] z-30 h-[80%] w-[66%] -translate-x-1/2 overflow-hidden [clip-path:ellipse(100%_95%_at_50%_0%)] lg:left-[168px] lg:top-20 lg:h-[650px] lg:w-[480px] lg:translate-x-0">
               <Image
-                src="/images/creative-profession.png"
+                src="/images/heromain/creative-profession.png"
                 alt="Creative professional"
                 width={490}
                 height={550}
@@ -123,7 +123,7 @@ export default function HeroMain() {
 
             {/* Graph */}
             <Image
-              src="/images/bg-bargraph.png"
+              src="/images/heromain/bg-bargraph.png"
               alt="Bar graph"
               width={503}
               height={503}

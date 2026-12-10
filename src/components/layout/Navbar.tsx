@@ -72,7 +72,7 @@ export default function Navbar() {
               disabled={!mounted}
               className="relative h-8 w-[72px] shrink-0 overflow-hidden rounded-full border border-white/20 bg-cover bg-center"
               style={{
-                backgroundImage: "url('/images/toggle-bg.jpg')",
+                backgroundImage: "url('/images/heromain/toggle-bg.jpg')",
               }}>
               {mounted && (
                 <span
@@ -80,7 +80,7 @@ export default function Navbar() {
                     resolvedTheme === "dark" ? "left-0.5" : "left-[42px]"
                   }`}>
                   <Image
-                    src="/images/sunny.gif"
+                    src="/images/heromain/sunny.gif"
                     alt=""
                     width={26}
                     height={26}
