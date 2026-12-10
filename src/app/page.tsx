@@ -1,4 +1,5 @@
 import Navbar from "@/components/layout/Navbar";
+import Testimonials from "@/components/sections/ClientFeedback";
 import HeroMain from "@/components/sections/HeroMain";
 import HeroStats from "@/components/sections/HeroStats";
 import HowItWorks from "@/components/sections/HowItWorks";
@@ -14,8 +15,9 @@ export default function Home() {
       <HeroStats />
       <PanelServices />
       <HowItWorks />
-      <PaymentMethods/>
-      <KeyFeatures/>
+      <PaymentMethods />
+      <KeyFeatures />
+      <Testimonials />
     </main>
   );
 }
