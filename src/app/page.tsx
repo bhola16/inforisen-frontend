@@ -1,5 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import Countries from "@/components/sections/CountryCard";
+import FAQSection from "@/components/sections/FAQSection";
 import HeroMain from "@/components/sections/HeroMain";
 import HeroStats from "@/components/sections/HeroStats";
 import HowItWorks from "@/components/sections/HowItWorks";
@@ -20,6 +21,7 @@ export default function Home() {
       <KeyFeatures />
       <Testimonials />
       <Countries />
+      <FAQSection/>
     </main>
   );
 }
