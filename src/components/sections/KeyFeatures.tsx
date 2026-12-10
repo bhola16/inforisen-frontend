@@ -55,7 +55,7 @@ const KeyFeatures = () => {
 
   return (
     <section className="relative mx-auto max-w-[1920px] overflow-hidden bg-[#0A0807] text-white">
-      {/* Main Section Container: 1920 x 914 */}
+      {/* Main Section Container */}
       <div className="relative mx-auto flex min-h-[914px] w-full max-w-[1920px] items-center justify-center bg-[url('/images/features/main-bg.jpg')] bg-cover bg-center bg-no-repeat px-5 py-[79px] sm:px-8 lg:px-12 2xl:px-[260px]">
         {/* Ambient Orange Side Glows */}
         <div className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-[#FF8A3D]/10 blur-[130px]" />
@@ -142,22 +142,10 @@ const KeyFeatures = () => {
               <ChevronLeft size={18} strokeWidth={2} />
             </button>
 
-            {/* Active Indicator */}
-            <div className="flex items-center gap-2">
-              {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setStartIndex(idx)}
-                  aria-label={`Slide ${idx + 1}`}
-                  className={`h-[3px] cursor-pointer rounded-full transition-all duration-300 ${
-                    startIndex === idx
-                      ? "w-7 bg-[#FF8A3D]"
-                      : "w-3 bg-white/25 hover:bg-white/50"
-                  }`}
-                />
-              ))}
-            </div>
+            <div
+              className="h-[3px] w-7 rounded-full bg-[#FF8A3D]"
+              aria-label="Active carousel indicator"
+            />
 
             {/* Next Button */}
             <button

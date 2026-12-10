@@ -12,6 +12,8 @@ import PanelServices from "@/components/sections/PanelServices";
 import PaymentGateways from "@/components/sections/PaymentGateway";
 import PaymentMethods from "@/components/sections/Payments";
 import Testimonials from "@/components/sections/Testimonials";
+import WhoCanBenefit from "@/components/sections/WhoCanBenefit ";
+import WhyChooseUs from "@/components/sections/WhyChooseUs";
 
 export default function Home() {
   return (
@@ -22,10 +24,13 @@ export default function Home() {
       <PanelServices />
       <HowItWorks />
       <PaymentMethods />
-
-      <AffiliateChildPanel />
-
       <KeyFeatures />
+
+      <WhoCanBenefit/>
+      <AffiliateChildPanel />
+      <WhyChooseUs />
+      <KeyFeatures />
+
       <Testimonials />
       <Countries />
       <FAQSection />
