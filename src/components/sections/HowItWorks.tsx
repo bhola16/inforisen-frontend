@@ -43,7 +43,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="relative mt-0 w-full overflow-hidden border-0 bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
+    <section className="relative mt-0  max-w-[1920px] mx-auto overflow-hidden border-0 bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
       {/* Main Screen Container - 1920px */}
       <div className="relative mx-auto min-h-[1205px] w-full max-w-[1920px] overflow-hidden bg-[#141212] dark:bg-[#141212]">
         {/* Page Gradient Overlay */}

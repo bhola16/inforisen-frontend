@@ -19,7 +19,7 @@ const platforms = [
 
 const PanelServices = () => {
   return (
-    <section className="relative mt-25 pb-15 w-full overflow-hidden bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
+    <section className="relative mt-25 pb-15 max-w-[1920px] mx-auto overflow-hidden bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
       {/* Website Screen Container */}
       <div className="relative mx-auto h-[1205px] max-h-[1205px] w-full max-w-[1920px] overflow-hidden bg-[#141212] dark:bg-[#141212]">
         {/* Main Background */}

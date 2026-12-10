@@ -29,9 +29,9 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 z-[99] w-full border-b border-white/10 bg-[#332A26] text-white shadow-sm transition-colors duration-300 dark:bg-[#231F20]">
+    <header className="fixed inset-x-0 max-w-[1920px] mx-auto top-0 z-[99] w-full border-b border-white/10 bg-[#332A26] text-white shadow-sm transition-colors duration-300 dark:bg-[#231F20]">
       {/* Main Container - 1920px */}
-      <div className="mx-auto w-full max-w-[1920px] px-5 sm:px-8 md:px-12 lg:px-0">
+      <div className="mx-auto  max-w-[1920px] px-5 sm:px-8 md:px-12 lg:px-0">
         {/* Content Container - 1400px */}
         <nav className="relative mx-auto flex min-h-[68px] w-full max-w-[1400px] items-center justify-between gap-6">
           {/* Logo */}

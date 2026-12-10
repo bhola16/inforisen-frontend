@@ -36,7 +36,7 @@ const stats = [
 
 export default function HeroStats() {
   return (
-    <section className="relative flex w-full flex-col items-center overflow-hidden bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
+    <section className="relative flex  max-w-[1920px] mx-auto flex-col items-center overflow-hidden bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
       {/* First Container - Global Leader in SMM */}
       <div className="relative flex min-h-[395px] w-full max-w-[1920px] items-center justify-center bg-[#141212] px-5 py-1 transition-colors duration-300 dark:bg-[#141212] sm:px-8 md:px-12 lg:min-h-[395px] lg:py-[80px]">
         {/* Content Container - 1660px */}

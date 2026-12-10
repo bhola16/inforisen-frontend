@@ -2,6 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import HeroMain from "@/components/sections/HeroMain";
 import HeroStats from "@/components/sections/HeroStats";
 import HowItWorks from "@/components/sections/HowItWorks";
+import KeyFeatures from "@/components/sections/KeyFeatures";
 import PanelServices from "@/components/sections/PanelServices";
 import PaymentMethods from "@/components/sections/Payments";
 
@@ -14,6 +15,7 @@ export default function Home() {
       <PanelServices />
       <HowItWorks />
       <PaymentMethods/>
+      <KeyFeatures/>
     </main>
   );
 }
