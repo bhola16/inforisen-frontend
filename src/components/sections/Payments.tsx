@@ -90,7 +90,7 @@ const PaymentMethods = () => {
             </p>
 
             {/* Create An Account Button */}
-            <div className="mt-7 flex justify-center">
+            <div className="mt-7 mb-10 flex justify-center">
               <button
                 type="button"
                 className="group inline-flex h-[56px] w-[224px] cursor-pointer items-center justify-center gap-[8px] rounded-[12px] border border-[#FFB36B] bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-[28px] py-[12px] text-[14px] font-semibold text-white shadow-[0_4px_4px_rgba(255,138,61,0.16),0_24.72px_32.26px_rgba(255,138,61,0.2),inset_0_1px_4px_2px_#FFEDDB,inset_0_1px_16px_2px_#FFEDDB] transition-all duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-[0_8px_18px_rgba(255,138,61,0.35),0_24px_35px_rgba(255,138,61,0.25)] active:translate-y-0 active:scale-[0.97]">
@@ -106,7 +106,7 @@ const PaymentMethods = () => {
           </div>
 
           {/* Payment Methods Orbit Container */}
-          <div className="group/orbit relative mt-8 flex h-[340px] w-full max-w-[1400px] items-center justify-center sm:h-[440px] lg:mt-0 lg:h-[524px]">
+          <div className="group/orbit mt-8 relative flex h-[340px] w-full max-w-[1400px] items-center justify-center sm:h-[440px] lg:mt-0 lg:h-[524px]">
             <Image
               src="/images/payments/bg-payments.jpeg"
               alt="Payment methods orbit rings"
@@ -120,12 +120,13 @@ const PaymentMethods = () => {
               <div
                 key={item.name}
                 title={item.name}
-                className={`group/icon absolute ${item.positionClass} flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-white p-2 shadow-[0_0_24px_rgba(255,255,255,0.45)] transition-all duration-300 ease-out hover:z-20 hover:-translate-y-2 hover:scale-125 hover:bg-[#FFF8F1] hover:shadow-[0_0_15px_rgba(255,138,61,0.7),0_0_35px_rgba(255,138,61,0.4)] active:scale-110 sm:h-16 sm:w-16 sm:p-2.5 lg:h-[74px] lg:w-[74px]`}>
+                className={`group/icon absolute ${item.positionClass} flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-white p-1 shadow-[0_0_24px_rgba(255,255,255,0.45)] transition-all duration-300 ease-out hover:z-20 hover:-translate-y-2 hover:scale-125 hover:bg-[#FFF8F1] hover:shadow-[0_0_15px_rgba(255,138,61,0.7),0_0_35px_rgba(255,138,61,0.4)] active:scale-110 sm:h-[32px] sm:w-[32px] sm:p-1 lg:h-12 lg:w-12 lg:p-1`}>
                 <Image
                   src={item.src}
                   alt={item.name}
-                  width={48}
-                  height={48}
+                  width={64}
+                  height={64}
+                  sizes="64px"
                   className="h-full w-full object-contain transition-transform duration-300 group-hover/icon:scale-110"
                 />
               </div>
