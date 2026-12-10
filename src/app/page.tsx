@@ -11,6 +11,7 @@ import KeyFeatures from "@/components/sections/KeyFeatures";
 import PanelServices from "@/components/sections/PanelServices";
 import PaymentGateways from "@/components/sections/PaymentGateway";
 import PaymentMethods from "@/components/sections/Payments";
+import StoryBehind from "@/components/sections/StoryBehind";
 import Testimonials from "@/components/sections/Testimonials";
 import WhoCanBenefit from "@/components/sections/WhoCanBenefit ";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
@@ -25,6 +26,7 @@ export default function Home() {
       <HowItWorks />
       <PaymentMethods />
       <KeyFeatures />
+      <StoryBehind/>
 
       <WhoCanBenefit/>
       <AffiliateChildPanel />

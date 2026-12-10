@@ -113,7 +113,7 @@ const WhoCanBenefit = () => {
               />
             </span>
 
-            <span className="relative z-10">Don't Wait</span>
+            <span className="relative z-10">Don&apos;t Wait</span>
             <ArrowUpRight
               size={16}
               className="relative z-10 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
