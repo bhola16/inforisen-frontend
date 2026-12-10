@@ -36,9 +36,9 @@ const stats = [
 
 export default function HeroStats() {
   return (
-    <section className="relative flex w-full flex-col items-center overflow-hidden bg-black text-white sm:pb-[30px] lg:pb-[70px]">
+    <section className="relative flex w-full flex-col items-center overflow-hidden bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
       {/* First Container - Global Leader in SMM */}
-      <div className="relative flex min-h-[395px] w-full max-w-[1920px] items-center justify-center px-5 py-1 sm:px-8 md:px-12 lg:min-h-[395px] lg:py-[80px]">
+      <div className="relative flex min-h-[395px] w-full max-w-[1920px] items-center justify-center bg-[#141212] px-5 py-1 transition-colors duration-300 dark:bg-[#141212] sm:px-8 md:px-12 lg:min-h-[395px] lg:py-[80px]">
         {/* Content Container - 1660px */}
         <div className="relative h-[330px] w-full max-w-[1660px] py-[72px]">
           {/* Bottom Left Star */}
@@ -145,7 +145,7 @@ export default function HeroStats() {
                   alt=""
                   width={30}
                   height={30}
-                  className="pointer-events-none absolute left-1/2 bottom-[-15px] z-0 h-auto w-[30px] -translate-x-1/2 opacity-70"
+                  className="pointer-events-none absolute bottom-[-15px] left-1/2 z-0 h-auto w-[30px] -translate-x-1/2 opacity-70"
                 />
               </div>
             </div>
@@ -154,7 +154,7 @@ export default function HeroStats() {
       </div>
 
       {/* Second Container - Statistics */}
-      <div className="relative flex min-h-[500px] w-full max-w-[1920px] items-center justify-center overflow-hidden px-5 py-12 sm:px-8 md:px-12 lg:min-h-[672px] lg:py-[76px]">
+      <div className="relative flex min-h-[500px] w-full max-w-[1920px] items-center justify-center overflow-hidden bg-[#141212] px-5 py-12 transition-colors duration-300 dark:bg-[#141212] sm:px-8 md:px-12 lg:min-h-[672px] lg:py-[76px]">
         {/* Left Edge Star Image */}
         <Image
           src="/images/herostats/star-left.png"
@@ -226,6 +226,7 @@ export default function HeroStats() {
           </button>
         </div>
       </div>
+      <section className="relative flex w-full max-w-[1920px] flex-col items-center overflow-hidden bg-[#141212] pb-0 text-white transition-colors duration-300 dark:bg-[#141212]"></section>
     </section>
   );
 }

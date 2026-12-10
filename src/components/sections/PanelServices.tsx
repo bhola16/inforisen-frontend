@@ -19,7 +19,7 @@ const platforms = [
 
 const PanelServices = () => {
   return (
-    <section className="relative w-full overflow-hidden bg-[#141212] pb-10 text-white transition-colors duration-300 dark:bg-[#141212]">
+    <section className="relative w-full mt-25  overflow-hidden bg-[#141212]  text-white transition-colors duration-300 dark:bg-[#141212]">
       {/* Website Screen Container */}
       <div className="relative mx-auto min-h-[1205px] w-full max-w-[1920px] overflow-hidden bg-[#141212] dark:bg-[#141212]">
         {/* Main Background */}
@@ -173,7 +173,7 @@ const PanelServices = () => {
           </div>
 
           {/* View More Services Button */}
-          <div className="mt-15 flex w-full justify-center">
+          <div className="mt-10 flex w-full justify-center">
             <button
               type="button"
               className="group inline-flex h-[56px] w-full max-w-[298px] items-center justify-center gap-2 rounded-[12px] border border-[#FFB36B] bg-[url('/images/palenservices/bg-image.png'),linear-gradient(180deg,#FF8A3D_0%,#FE6511_100%)] bg-cover bg-center bg-blend-overlay px-7 py-3 text-[14px] font-semibold text-white shadow-[0_4px_4px_rgba(255,138,61,0.16),0_24px_32px_rgba(255,138,61,0.2),inset_0_1px_16px_2px_rgba(255,237,219,0.45)] transition hover:brightness-110">
