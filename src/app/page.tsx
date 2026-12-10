@@ -3,6 +3,7 @@ import HeroMain from "@/components/sections/HeroMain";
 import HeroStats from "@/components/sections/HeroStats";
 import HowItWorks from "@/components/sections/HowItWorks";
 import PanelServices from "@/components/sections/PanelServices";
+import PaymentMethods from "@/components/sections/Payments";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <HeroStats />
       <PanelServices />
       <HowItWorks />
+      <PaymentMethods/>
     </main>
   );
 }

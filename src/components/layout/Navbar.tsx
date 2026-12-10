@@ -29,7 +29,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#332A26] text-white transition-colors duration-300 dark:bg-[#231F20]">
+    <header className="fixed top-0 z-[99] w-full border-b border-white/10 bg-[#332A26] text-white shadow-sm transition-colors duration-300 dark:bg-[#231F20]">
       {/* Main Container - 1920px */}
       <div className="mx-auto w-full max-w-[1920px] px-5 sm:px-8 md:px-12 lg:px-0">
         {/* Content Container - 1400px */}
@@ -38,18 +38,20 @@ export default function Navbar() {
           <Link
             href="#home"
             onClick={() => setMenuOpen(false)}
-            className="flex shrink-0 items-center text-xl font-bold tracking-tight sm:text-2xl">
+            className="group flex shrink-0 items-center text-xl font-bold tracking-tight transition-all duration-300 hover:scale-[1.03] hover:text-[#FF8A3D] sm:text-2xl">
             Inforisen
+            <span className="ml-1 h-1 w-1 rounded-full bg-[#FF8A3D] transition-all duration-300 group-hover:scale-[2.5]" />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden flex-1 items-center justify-center gap-5 xl:gap-7 lg:flex">
+          <div className="hidden flex-1 items-center justify-center gap-5 lg:flex xl:gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="whitespace-nowrap text-sm font-medium transition-colors duration-300 hover:text-[#FF8A3D]">
+                className="group relative whitespace-nowrap py-2 text-sm font-medium transition-colors duration-300 hover:text-[#FF8A3D]">
                 {link.name}
+                <span className="absolute bottom-0 left-0 h-[2px] w-0 rounded-full bg-[#FF8A3D] transition-all duration-300 ease-out group-hover:w-full" />
               </Link>
             ))}
           </div>
@@ -59,8 +61,12 @@ export default function Navbar() {
             {/* Sign In */}
             <Link
               href="/sign-in"
-              className="flex shrink-0 items-center gap-1.5 text-sm font-medium transition-colors hover:text-[#FF8A3D]">
-              <LockKeyhole size={15} strokeWidth={1.8} />
+              className="group flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:text-[#FF8A3D]">
+              <LockKeyhole
+                size={15}
+                strokeWidth={1.8}
+                className="transition-transform duration-300 group-hover:rotate-[-10deg] group-hover:scale-110"
+              />
               <span>Sign in</span>
             </Link>
 
@@ -70,13 +76,13 @@ export default function Navbar() {
               onClick={toggleTheme}
               aria-label="Toggle theme"
               disabled={!mounted}
-              className="relative h-8 w-[72px] shrink-0 overflow-hidden rounded-full border border-white/20 bg-cover bg-center"
+              className="group relative h-8 w-[72px] shrink-0 overflow-hidden rounded-full border border-white/20 bg-cover bg-center shadow-inner transition-all duration-300 hover:border-[#FF8A3D]/70 hover:shadow-[0_0_12px_rgba(255,138,61,0.25)] disabled:cursor-not-allowed"
               style={{
                 backgroundImage: "url('/images/heromain/toggle-bg.jpg')",
               }}>
               {mounted && (
                 <span
-                  className={`absolute top-0.5 flex h-[26px] w-[26px] items-center justify-center rounded-full transition-all duration-300 ${
+                  className={`absolute top-0.5 flex h-[26px] w-[26px] items-center justify-center rounded-full transition-all duration-300 ease-in-out group-hover:scale-110 ${
                     resolvedTheme === "dark" ? "left-0.5" : "left-[42px]"
                   }`}>
                   <Image
@@ -85,7 +91,7 @@ export default function Navbar() {
                     width={26}
                     height={26}
                     unoptimized
-                    className="h-[26px] w-[26px] rounded-full object-cover"
+                    className="h-[26px] w-[26px] rounded-full object-cover transition-transform duration-500 group-hover:rotate-45"
                   />
                 </span>
               )}
@@ -97,26 +103,38 @@ export default function Navbar() {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="flex h-8 w-8 items-center justify-center transition-colors hover:text-[#FF8A3D] lg:hidden">
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+              className="flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-300 hover:bg-white/10 hover:text-[#FF8A3D] active:scale-90 lg:hidden">
+              {menuOpen ? (
+                <X size={22} className="transition-transform duration-300" />
+              ) : (
+                <Menu size={22} className="transition-transform duration-300" />
+              )}
             </button>
           </div>
 
           {/* Mobile Navigation */}
           <div
-            className={`absolute left-0 right-0 top-full overflow-hidden border-b border-white/10 bg-[#332A26] text-white transition-all duration-300 dark:bg-[#231F20] lg:hidden ${
+            className={`absolute left-0 right-0 top-full overflow-hidden border-b border-white/10 bg-[#332A26] text-white shadow-xl transition-all duration-300 ease-in-out dark:bg-[#231F20] lg:hidden ${
               menuOpen
-                ? "visible max-h-80 opacity-100"
-                : "invisible max-h-0 opacity-0"
+                ? "visible max-h-80 translate-y-0 opacity-100"
+                : "invisible max-h-0 -translate-y-2 opacity-0"
             }`}>
             <div className="flex flex-col px-5 py-3">
-              {navLinks.map((link) => (
+              {navLinks.map((link, index) => (
                 <Link
                   key={link.name}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="border-b border-white/10 py-3 text-sm font-medium transition-colors last:border-0 hover:text-[#FF8A3D]">
-                  {link.name}
+                  style={{
+                    transitionDelay: menuOpen ? `${index * 35}ms` : "0ms",
+                  }}
+                  className={`group flex items-center justify-between border-b border-white/10 py-3 text-sm font-medium transition-all duration-300 last:border-0 hover:translate-x-1 hover:text-[#FF8A3D] ${
+                    menuOpen
+                      ? "translate-x-0 opacity-100"
+                      : "-translate-x-2 opacity-0"
+                  }`}>
+                  <span>{link.name}</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF8A3D] opacity-0 transition-all duration-300 group-hover:opacity-100" />
                 </Link>
               ))}
             </div>
