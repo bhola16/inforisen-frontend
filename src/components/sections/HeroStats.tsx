@@ -191,7 +191,7 @@ export default function HeroStats() {
       </div>
 
       {/* Second Container - Full 1920px x 672px with star-bg.png background */}
-      <div className="relative flex min-h-[500px] w-full max-w-[1920px] flex-col items-center justify-center gap-[10px] overflow-hidden bg-[#141212] px-5 pb-5 pt-10 transition-colors duration-300 sm:px-8 md:px-12 lg:h-[672px] lg:px-16 lg:pb-[20px] lg:pt-12 2xl:px-[260px]">
+      <div className="relative flex min-h-[500px] w-full max-w-[1920px] flex-col items-center justify-center gap-[10px] overflow-hidden bg-[#000000] px-5 pb-5 pt-10 transition-colors duration-300 sm:px-8 md:px-12 lg:h-[672px] lg:px-16 lg:pb-[20px] lg:pt-12 2xl:px-[260px]">
         {/* Full 1920px Background Image */}
         <div
           aria-hidden="true"

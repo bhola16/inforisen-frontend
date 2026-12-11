@@ -24,7 +24,7 @@ const PanelServices = () => {
   const [hoveredPlatform, setHoveredPlatform] = useState<number | null>(null);
 
   return (
-    <section className="relative mx-auto mt-16 w-full max-w-[1920px] overflow-hidden bg-[#050505] pb-[50px] text-white transition-colors duration-300 sm:mt-20 lg:mt-24 lg:min-h-[1340px] lg:pb-[50px]">
+    <section className="relative mx-auto mt- w-full max-w-[1920px] overflow-hidden bg-[#050505] pb-[50px] text-white transition-colors duration-300  lg:min-h-[1340px] lg:pb-[50px]">
       {/* Main Background Image */}
       <div
         className="pointer-events-none absolute left-1/2 top-0 z-0 h-full min-h-[1340px] w-full max-w-[1920px] -translate-x-1/2 bg-[url('/images/palenservices/bg-main.png')] bg-cover bg-center bg-no-repeat [filter:brightness(1.7)] [mix-blend-mode:luminosity]"
