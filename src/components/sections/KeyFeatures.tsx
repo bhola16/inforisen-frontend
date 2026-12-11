@@ -54,9 +54,9 @@ const KeyFeatures = () => {
   const visibleFeatures = features.slice(startIndex, startIndex + visibleCount);
 
   return (
-    <section className="relative mx-auto max-w-[1920px] overflow-hidden bg-[#0A0807] text-white">
+    <section className="relative mx-auto  max-w-[1920px] overflow-hidden bg-[#000000] text-white">
       {/* Main Section Container */}
-      <div className="relative mx-auto flex min-h-0 w-full max-w-[1920px] items-center justify-center bg-[url('/images/features/main-bg.jpg')] bg-cover bg-center bg-no-repeat px-4 py-14 sm:px-6 sm:py-16 md:px-8 lg:min-h-[914px] lg:px-10 lg:py-[79px] 2xl:px-[200px]">
+      <div className="relative mx-auto flex min-h-0 w-full max-w-[1920px] items-center justify-center bg-[url('/images/keyfeatures/bg-main.png')] bg-cover bg-center bg-no-repeat px-4 py-14 sm:px-6 sm:py-16 md:px-8 lg:min-h-[914px] lg:px-10 lg:py-[79px] 2xl:px-[200px]">
         {/* Ambient Orange Side Glows */}
         <div className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-[#FF8A3D]/10 blur-[130px]" />
 

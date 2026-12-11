@@ -127,7 +127,7 @@ const Testimonials = () => {
           </div>
 
           {/* Badge */}
-          <div className="inline-flex h-[28px] min-w-[100px] items-center justify-center rounded-[8px] border border-[#8F542E] bg-[#231F20] px-4 text-[11px] font-semibold tracking-[0.12em] text-[#FF8A3D]">
+          <div className="inline-flex h-[28px] min-w-[100px] items-center justify-center rounded-[8px] border border-[#8F542E] bg-[#000000] px-4 text-[11px] font-semibold tracking-[0.12em] text-[#FF8A3D]">
             Testimonial
           </div>
 

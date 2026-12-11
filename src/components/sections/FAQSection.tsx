@@ -1,8 +1,8 @@
 "use client";
 
+import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import { useState } from "react";
 
 const faqs = [
@@ -56,7 +56,7 @@ export default function FAQSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-40 mix-blend-plus-lighter"
+          className="object-cover opacity-85 mix-blend-plus-lighter"
           style={{
             transform: "translateX(-12%) scale(1.35) scaleX(-1)",
             transformOrigin: "center",
@@ -65,8 +65,7 @@ export default function FAQSection() {
       </div>
 
       {/* Dark Overlay */}
-      <div className="absolute inset-0 -z-10 bg-black/75" />
-
+      <div className="absolute inset-0 -z-10 bg-[#000000D9]" />
       {/* Main Content */}
       <div className="mx-auto flex min-h-[889px] w-full max-w-[1400px] items-center px-5 py-20 sm:px-8 lg:px-0">
         <div className="grid w-full grid-cols-1 justify-items-center gap-12 lg:grid-cols-[520px_685px] lg:items-start lg:justify-items-stretch lg:justify-between lg:gap-0">

@@ -75,7 +75,7 @@ const linkClass =
 
 const Footer = () => {
   return (
-    <footer className="relative isolate mx-auto flex w-full max-w-[1920px] flex-col justify-between overflow-hidden bg-[#06030F] pt-[70px] text-white sm:pt-[100px] lg:min-h-[800px] lg:gap-[120px]">
+    <footer className="relative isolate mx-auto flex w-full max-w-[1920px] flex-col justify-between overflow-hidden bg-black pt-[70px] text-white sm:pt-[100px] lg:min-h-[800px] lg:gap-[120px]">
       {/* Main Footer Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col gap-y-[34px] px-5 sm:px-8 lg:min-h-[429px] lg:px-0">
         {/* Brand & Social Media */}

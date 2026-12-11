@@ -97,7 +97,7 @@ const Countries = () => {
   return (
     <section className="relative mx-auto w-full max-w-[1920px] overflow-hidden bg-black text-white">
       {/* Main Content Container */}
-      <div className="relative mx-auto flex min-h-[1215px] w-full max-w-[1920px] flex-col items-center overflow-hidden px-5 py-20 sm:px-8 lg:px-12">
+      <div className="relative mx-auto flex min-h-[1250px] w-full max-w-[1920px] flex-col items-center overflow-hidden px-5 py-20 sm:px-8 lg:px-12">
         {/* Background Gradient */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(100.36%_268.79%_at_100.36%_99.16%,rgba(255,138,61,0.3)_0%,rgba(0,0,0,0)_50%,rgba(255,138,61,0.3)_100%)]" />
 
