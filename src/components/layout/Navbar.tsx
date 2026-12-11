@@ -28,25 +28,25 @@ export default function Navbar() {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
-const handleNavClick = (href: string) => {
-  setMenuOpen(false);
+  const handleNavClick = (href: string) => {
+    setMenuOpen(false);
 
-  requestAnimationFrame(() => {
-    const target = document.getElementById(href.replace("#", ""));
+    requestAnimationFrame(() => {
+      const target = document.getElementById(href.replace("#", ""));
 
-    target?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
+      target?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     });
-  });
-};
+  };
 
   return (
     <header className="fixed inset-x-0 top-0 z-[99] mx-auto w-full max-w-[1920px] border-b border-white/20 bg-black text-white shadow-sm transition-colors duration-300">
       {/* Main Container - 1920px */}
       <div className="mx-auto max-w-[1920px] px-5 sm:px-8 md:px-12 lg:px-0">
         {/* Content Container - 1400px */}
-        <nav className="relative mx-auto flex min-h-[80px] w-full max-w-[1400px] items-center justify-between gap-6">
+        <nav className="relative mx-auto flex min-h-[88px] w-full max-w-[1400px] items-center justify-between gap-6">
           {/* Logo */}
           <Link
             href="#home"
@@ -62,7 +62,7 @@ const handleNavClick = (href: string) => {
                 key={link.name}
                 href={link.href}
                 onClick={() => handleNavClick(link.href)}
-                className="group relative whitespace-nowrap py-2 text-sm font-medium transition-colors duration-300 hover:text-[#FF8A3D]">
+                className="group relative whitespace-nowrap py-2 text-[16px] font-medium transition-colors duration-300 hover:text-[#FF8A3D]">
                 {link.name}
                 <span className="absolute bottom-0 left-0 h-[2px] w-0 rounded-full bg-[#FF8A3D] transition-all duration-300 ease-out group-hover:w-full" />
               </Link>

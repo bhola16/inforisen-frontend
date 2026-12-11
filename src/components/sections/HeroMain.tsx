@@ -12,7 +12,7 @@ const socialLinks = [
 
 export default function HeroMain() {
   return (
-    <section id="home" className="relative scroll-mt-[80px] mx-auto flex min-h-[650px] w-full max-w-[1920px] flex-col items-center overflow-hidden border-x bg-[#141212] text-white transition-colors duration-300 sm:min-h-[760px] lg:h-[940px] lg:min-h-0">
+    <section id="home" className="relative scroll-mt-[80px] mx-auto flex min-h-[650px] w-full max-w-[1920px] flex-col items-center overflow-hidden bg-[#141212] text-white transition-colors duration-300 sm:min-h-[760px] lg:h-[940px] lg:min-h-0">
       {/* Top Gradient */}
       <div className="absolute inset-x-0 top-0 z-10 h-[10px] bg-linear-to-r from-[#FF8A3D] via-[#FFB36B] to-[#FF8A3D]" />
 
