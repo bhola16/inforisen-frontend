@@ -12,35 +12,38 @@ const socialLinks = [
 
 export default function HeroMain() {
   return (
-    <section className="relative flex min-h-[650px]  max-w-[1920px] mx-auto flex-col items-center overflow-hidden border-x bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212] sm:min-h-[760px] lg:min-h-[890px]">
+    <section className="relative mx-auto flex min-h-[650px] w-full max-w-[1920px] flex-col items-center overflow-hidden border-x bg-[#141212] text-white transition-colors duration-300 sm:min-h-[760px] lg:h-[940px] lg:min-h-0">
       {/* Top Gradient */}
       <div className="absolute inset-x-0 top-0 z-10 h-[10px] bg-linear-to-r from-[#FF8A3D] via-[#FFB36B] to-[#FF8A3D]" />
 
-      {/* Main Container - 1920px */}
-      <div className="relative isolate min-h-[650px] w-full max-w-[1920px] overflow-hidden bg-[#141212] px-4 pt-[35px] sm:min-h-[760px] sm:px-8 md:px-12 lg:min-h-[890px] lg:px-0">
-        {/* Background Image & Overlay Wrapper */}
+      {/* Main Container */}
+      <div className="relative isolate min-h-[650px] w-full max-w-[1920px] flex-1 overflow-hidden bg-black px-4 pt-[35px] sm:min-h-[760px] sm:px-8 md:px-12 lg:h-[940px] lg:min-h-0 lg:px-0 lg:pt-0">
+        {/* Background */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <Image
-            src="/images/heromain/hero-main-bg.png"
+            src="/images/heromain/hero.png"
             alt="Hero background"
             fill
             priority
             sizes="100vw"
-            className="h-full w-full object-cover object-center opacity-100"
+            className="h-full w-full object-cover object-center"
           />
 
-          {/* Light Vertical Gradient */}
+          {/* Black Overlay */}
+          <div className="absolute inset-0 bg-black/55" />
+
+          {/* Main Background Gradient */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(20, 17, 17, 0.15) 0%, rgba(20, 17, 17, 0.05) 25%, rgba(20, 17, 17, 0.08) 75%, rgba(20, 17, 17, 0.35) 100%)",
+                "linear-gradient(180deg, rgba(35, 31, 32, 0) 43.65%, #231F20 90.47%)",
             }}
           />
         </div>
 
-        {/* Content Container - 1400px */}
-        <div className="relative z-[2] mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-5 sm:gap-3  lg:grid-cols-[654px_730px] lg:gap-4">
+        {/* Content Container */}
+        <div className="relative z-[2] mx-auto mt-20 grid w-full max-w-[1400px] grid-cols-1 gap-5 sm:gap-3 lg:h-[794px] lg:grid-cols-[654px_730px] lg:gap-4">
           {/* Left Section */}
           <div className="relative z-10 flex min-h-[390px] w-full flex-col justify-center sm:min-h-[450px] lg:h-[754px] lg:min-h-0 lg:w-[654px]">
             {/* Label */}
@@ -82,7 +85,9 @@ export default function HeroMain() {
                   className="pointer-events-none absolute inset-0 bg-[url('/images/button-hero-bg.png')] bg-cover bg-center opacity-40 mix-blend-plus-lighter transition-opacity duration-300 group-hover:opacity-70"
                   aria-hidden="true"
                 />
+
                 <LockKeyhole className="relative z-10 h-4 w-4 text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-[-10deg] sm:h-5 sm:w-5" />
+
                 <span className="relative z-10 text-white">Sign In</span>
               </button>
 
@@ -92,7 +97,9 @@ export default function HeroMain() {
                 className="group relative h-[46px] w-[170px] cursor-pointer rounded-[12px] bg-[linear-gradient(152.14deg,rgba(253,245,166,0.45)_9.96%,rgba(255,138,61,0.45)_100%)] p-px transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(255,138,61,0.2)] active:translate-y-0 active:scale-[0.97] sm:h-[56px] sm:w-[200px]">
                 <span className="relative flex h-full w-full items-center justify-center gap-2 overflow-hidden rounded-[11px] bg-[#1C1817] px-3 py-3 text-[13px] font-semibold text-white transition-colors duration-300 group-hover:bg-[#2A201B] sm:px-6 sm:text-[16px]">
                   <span className="pointer-events-none absolute inset-0 bg-[url('/images/button-hero-bg.png')] bg-cover bg-center opacity-40 mix-blend-plus-lighter transition-opacity duration-300 group-hover:opacity-70" />
+
                   <span className="relative z-10">Create An Account</span>
+
                   <ArrowUpRight
                     size={17}
                     className="relative z-10 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
@@ -110,8 +117,19 @@ export default function HeroMain() {
               alt="Moon background"
               width={707}
               height={707}
-              className="absolute left-1/2 top-[3%] z-0 h-auto w-[min(82%,340px)] -translate-x-1/2 transition-transform duration-700 group-hover/hero:scale-[1.03] sm:w-[min(90%,500px)] lg:left-[38px] lg:top-[116px] lg:h-[707px] lg:w-[707px] lg:translate-x-0"
+              className="absolute left-1/2 top-[3%] z-0 h-auto w-[min(82%,360px)] -translate-x-1/2 transition-transform duration-700 group-hover/hero:scale-[1.03] sm:w-[min(90%,500px)] lg:left-[30px] lg:top-[115px] lg:h-[710px] lg:w-[715px] lg:translate-x-0"
             />
+
+            {/* Creative Professional */}
+            <div className="absolute left-1/2 top-[5%] z-30 h-[82%] w-[58%] -translate-x-1/2 overflow-hidden [clip-path:ellipse(100%_92%_at_48%_0%)] sm:w-[62%] lg:left-[186px] lg:top-25 lg:h-[665px] lg:w-[440px] lg:translate-x-0">
+              <Image
+                src="/images/heromain/creative-profession.png"
+                alt="Creative professional"
+                width={490}
+                height={550}
+                className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.04] lg:object-center"
+              />
+            </div>
 
             {/* Dashboard */}
             <Image
@@ -121,17 +139,6 @@ export default function HeroMain() {
               height={185}
               className="absolute left-0 top-[55%] z-20 h-auto w-[34%] rotate-[-13.88deg] transition-all duration-500 hover:z-50 hover:scale-105 hover:rotate-[-10deg] sm:w-[240px] lg:left-3 lg:top-[455px] lg:h-[195px] lg:w-[297px]"
             />
-
-            {/* Creative Professional */}
-            <div className="absolute left-1/2 top-[5%] z-30 h-[80%] w-[58%] -translate-x-1/2 overflow-hidden [clip-path:ellipse(100%_95%_at_50%_0%)] sm:w-[62%] lg:left-[168px] lg:top-20 lg:h-[650px] lg:w-[480px] lg:translate-x-0">
-              <Image
-                src="/images/heromain/creative-profession.png"
-                alt="Creative professional"
-                width={490}
-                height={550}
-                className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.04] lg:object-center"
-              />
-            </div>
 
             {/* Graph */}
             <Image
