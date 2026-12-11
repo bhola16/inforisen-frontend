@@ -2,7 +2,6 @@
 
 import { ArrowUpRight, LockKeyhole } from "lucide-react";
 import Image from "next/image";
-
 import { useState } from "react";
 
 const steps = [
@@ -47,9 +46,10 @@ const steps = [
 
 export default function HowItWorks() {
   const [hoveredButton, setHoveredButton] = useState<string | null>(null);
+
   return (
     <section className="relative mx-auto mt-0 w-full max-w-[1920px] overflow-hidden border-0 bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
-      <div className="relative mx-auto min-h-0 w-full max-w-[1920px] overflow-hidden bg-[#141212] pb-14 sm:pb-16 lg:min-h-[1205px] lg:pb-0 dark:bg-[#141212]">
+      <div className="relative mx-auto w-full max-w-[1920px] overflow-hidden bg-[#141212] py-14 sm:py-16 lg:min-h-[1200px] lg:py-[60px] dark:bg-[#141212]">
         {/* Page Gradient Overlay */}
         <div
           className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-black/20 via-black/45 to-black/75"
@@ -57,7 +57,7 @@ export default function HowItWorks() {
         />
 
         {/* Main Content */}
-        <div className="relative z-50 isolate mx-auto flex min-h-0 w-full max-w-[1400px] flex-col items-center gap-8 px-4 pt-0 sm:gap-10 sm:px-6 md:px-8 lg:min-h-[1150px] lg:gap-[10px] lg:px-8">
+        <div className="relative z-50 isolate mx-auto flex min-h-0 w-full max-w-[1400px] flex-col items-center gap-8 px-4 sm:gap-10 sm:px-6 md:px-8 lg:gap-6 lg:px-8">
           {/* World Background */}
           <div className="pointer-events-none absolute inset-0 z-0 transition-transform duration-700">
             <Image
@@ -71,7 +71,7 @@ export default function HowItWorks() {
           </div>
 
           {/* Heading */}
-          <div className="relative z-10 mt-10 flex w-full flex-col items-center gap-3 text-center sm:mt-12 lg:mt-15">
+          <div className="relative z-10 flex w-full flex-col items-center gap-3 text-center lg:mt-4">
             <div className="flex items-center justify-center gap-1 text-white transition-transform duration-500 hover:scale-110">
               {[10, 20, 30, 20, 10].map((size, index) => (
                 <span
@@ -96,7 +96,7 @@ export default function HowItWorks() {
           </div>
 
           {/* Steps Grid */}
-          <div className="relative z-10 mt-2 grid w-full grid-cols-1 justify-items-stretch gap-x-[66px] gap-y-5 sm:mt-4 sm:gap-y-6 lg:mt-10 lg:grid-cols-2 lg:justify-items-start lg:gap-y-[52px]">
+          <div className="relative z-10 mt-2 grid w-full grid-cols-1 justify-items-stretch gap-x-[66px] gap-y-5 sm:mt-4 sm:gap-y-6 lg:mt-6 lg:grid-cols-2 lg:justify-items-start lg:gap-y-[52px]">
             {steps.map((step) => (
               <div
                 key={step.number}
@@ -134,7 +134,6 @@ export default function HowItWorks() {
                       ? "border-[#FFB36B] bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] text-white shadow-[0_4px_4px_rgba(255,138,61,0.16),0_12px_24px_rgba(255,138,61,0.2),inset_0_1px_16px_2px_rgba(255,237,219,0.45)] hover:brightness-110 hover:shadow-[0_8px_28px_rgba(255,138,61,0.35)]"
                       : "border-[#C8A15D]/80 bg-transparent text-[#FF8A3D] hover:border-[#FF8A3D] hover:bg-[#FF8A3D]/10 hover:shadow-[0_6px_20px_rgba(255,138,61,0.12)]"
                   }`}>
-                  {/* Button Background Image */}
                   {(step.number !== "I" ||
                     hoveredButton === null ||
                     hoveredButton === "I") && (
@@ -155,7 +154,7 @@ export default function HowItWorks() {
                   {step.icon && (
                     <LockKeyhole
                       size={14}
-                      className="relative z-10 transition-transform duration-300 group-hover/button:rotate-[-8deg] group-hover/button:scale-110"
+                      className="relative z-10 transition-transform duration-300 group-hover/button:-rotate-8 group-hover/button:scale-110"
                     />
                   )}
                   <span className="relative z-10">{step.button}</span>
@@ -165,7 +164,7 @@ export default function HowItWorks() {
           </div>
 
           {/* Get Started Button */}
-          <div className="relative z-10 mt-2 flex w-full justify-center sm:mt-4 lg:mt-10">
+          <div className="relative z-10 mt-2 flex w-full justify-center sm:mt-4 lg:mt-6">
             <button
               type="button"
               className="group inline-flex h-[46px] w-[150px] items-center justify-center gap-2 rounded-[10px] border border-[#FFB36B] bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-5 py-2 text-[12px] font-semibold text-white shadow-[0_4px_4px_rgba(255,138,61,0.16),0_24px_32px_rgba(255,138,61,0.2),inset_0_1px_16px_2px_rgba(255,237,219,0.45)] transition-all duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-[0_8px_30px_rgba(255,138,61,0.4)] active:translate-y-0 active:scale-[0.97] sm:h-[50px] sm:w-[160px] sm:text-[13px] lg:h-[56px] lg:w-[170px] lg:rounded-[12px] lg:px-7 lg:py-3 lg:text-[14px]">
