@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Inforisen – Frontend Website
 
-## Getting Started
+A modern, responsive frontend website for **Inforisen**, built as part of the Frontend Developer Intern task. The project focuses on recreating the provided Figma design with responsive layouts, interactive elements, and smooth user experiences.
 
-First, run the development server:
+## 🔗 Live Demo [View Live Website](https://inforisen-task-lime.vercel.app/)
+
+## 📂 Repository [GitHub Repository](https://github.com/bhola16/inforisen-frontend)
+
+## ✨ Features
+
+- Modern and responsive landing page
+- Responsive navigation with mobile menu
+- Light and dark theme toggle
+- Hero section with interactive elements
+- Statistics and services sections
+- How It Works section
+- Payment methods and gateway information
+- Key features and advantages
+- Affiliate and child panel information
+- Testimonials and country information
+- Interactive FAQ section
+- Blog section
+- Responsive footer
+- Smooth scrolling and hover interactions
+- Custom images, icons, and visual elements
+
+## 🛠️ Technologies Used
+
+- **Next.js 16** – React framework
+- **React 19** – UI development
+- **TypeScript** – Type safety
+- **Tailwind CSS 4** – Styling and responsive design
+- **Framer Motion** – Animations
+- **Lucide React** – Icons
+- **Next Themes** – Theme management
+- **Sonner** – Toast notifications
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js
+- npm
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/bhola16/inforisen-frontend.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd inforisen-frontend
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📜 Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description                      |
+| --------------- | -------------------------------- |
+| `npm run dev`   | Start the development server     |
+| `npm run build` | Build the production application |
+| `npm run start` | Start the production server      |
+| `npm run lint`  | Run ESLint checks                |
 
-## Learn More
+## 📁 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+inforisen-frontend/
+├── public/
+│   └── images/
+├── src/
+│   ├── app/
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── providers/
+│   │   ├── sections/
+│   │   └── ui/
+│   └── lib/
+├── package.json
+├── next.config.ts
+├── tsconfig.json
+└── README.md
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🌐 Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The project is deployed on **Vercel**.
 
-## Deploy on Vercel
+[https://inforisen-task-lime.vercel.app/](https://inforisen-task-lime.vercel.app/)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 👨‍💻 Developer
+
+**Bholanath Bala**
+
+- GitHub: [@bhola16](https://github.com/bhola16)
+- LinkedIn: [Bholanath Bala](https://linkedin.com/in/bholanath-bala16)
+- Portfolio: [bholanath.vercel.app](https://bholanath.vercel.app)
+
+---
+
+*Developed as part of the Frontend Developer Intern task at Inforisen.*
