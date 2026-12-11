@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const testimonials = [
   {
@@ -64,10 +64,32 @@ const testimonials = [
 ];
 
 const Testimonials = () => {
+  const [isDesktop, setIsDesktop] = useState(false);
   const [activeIndex, setActiveIndex] = useState(1);
 
-  // Maximum starting index for two focused cards
-  const maxIndex = testimonials.length - 2;
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 640px)");
+
+    const updateViewport = () => {
+      const desktop = mediaQuery.matches;
+      setIsDesktop(desktop);
+      setActiveIndex((prev) => {
+        const limit = desktop
+          ? testimonials.length - 2
+          : testimonials.length - 1;
+        return Math.min(prev, limit);
+      });
+    };
+
+    updateViewport();
+    mediaQuery.addEventListener("change", updateViewport);
+    return () => mediaQuery.removeEventListener("change", updateViewport);
+  }, []);
+
+  // Desktop (`sm:` and up): two focused cards; below `sm:`: single centered card
+  const maxIndex = isDesktop
+    ? testimonials.length - 2
+    : testimonials.length - 1;
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev > 0 ? prev - 1 : maxIndex));
@@ -77,14 +99,21 @@ const Testimonials = () => {
     setActiveIndex((prev) => (prev < maxIndex ? prev + 1 : 0));
   };
 
-  const progress = (activeIndex / maxIndex) * 100;
+  const progress = maxIndex > 0 ? (activeIndex / maxIndex) * 100 : 0;
+
+  // Below `sm:`: card width is `min(340px, calc(100vw - 40px))` + `20px` gap
+  // From `sm:` up: card width is `510px` + `30px` gap (pair midpoint offset is `525px`)
+  const mobileCardStep = "min(340px, calc(100vw - 40px))";
+  const translateXValue = isDesktop
+    ? `calc(50% - 525px - ${activeIndex * 540}px)`
+    : `calc(50% - (${mobileCardStep} / 2) - ${activeIndex} * (${mobileCardStep} + 20px))`;
 
   return (
     <section className="relative mx-auto w-full max-w-[1920px] overflow-hidden bg-black py-[50px] text-white">
       {/* Main Content Container */}
-      <div className="relative mx-auto flex h-[732px] w-full max-w-[1920px] flex-col items-center gap-8 overflow-hidden">
+      <div className="relative mx-auto flex min-h-[732px] w-full max-w-[1920px] flex-col items-center gap-8 overflow-hidden sm:h-[732px]">
         {/* Header Content */}
-        <div className="flex h-[210px] w-full max-w-[885px] shrink-0 flex-col items-center gap-2 px-5 text-center">
+        <div className="flex min-h-[210px] w-full max-w-[885px] shrink-0 flex-col items-center gap-2 px-5 text-center sm:h-[210px]">
           {/* Decorative Stars */}
           <div className="flex items-center justify-center gap-[2px]">
             {[10, 20, 30, 20, 10].map((size, index) => (
@@ -113,32 +142,32 @@ const Testimonials = () => {
           <p className="max-w-[885px] text-[12px] font-medium leading-[150%] text-[#D2D2D2]">
             Nothing speaks louder than the voices of satisfied customers. At
             inforisen, we pride ourselves on
-            <br className="hidden sm:block" /> the positive impacts we've made
-            on our clients.
+            <br className="hidden sm:block" /> the positive impacts we&apos;ve
+            made on our clients.
           </p>
         </div>
 
         {/* Testimonial Cards */}
         <div className="w-full overflow-hidden">
           <div
-            className="flex items-start gap-[30px] transition-transform duration-500 ease-in-out"
+            className="flex items-start gap-[20px] transition-transform duration-500 ease-in-out sm:gap-[30px]"
             style={{
-              transform: `translateX(calc(50% - 525px - ${activeIndex * 540}px))`,
+              transform: `translateX(${translateXValue})`,
             }}>
             {testimonials.map((testimonial, index) => {
-              // Highlight two adjacent cards
-              const isActive =
-                index === activeIndex || index === activeIndex + 1;
+              const isActive = isDesktop
+                ? index === activeIndex || index === activeIndex + 1
+                : index === activeIndex;
 
               return (
                 <div
                   key={`${testimonial.name}-${index}`}
-                  className={`w-[510px] shrink-0 transition-all duration-500 ${
+                  className={`w-[min(340px,calc(100vw-40px))] shrink-0 transition-all duration-500 sm:w-[510px] ${
                     isActive ? "opacity-100" : "opacity-35"
                   }`}>
                   {/* Review Card */}
                   <div
-                    className={`relative flex h-[280px] w-full flex-col rounded-[16px] border bg-gradient-to-b from-[#171717] to-black p-6 transition-all duration-300 ${
+                    className={`relative flex min-h-[260px] w-full flex-col rounded-[16px] border bg-gradient-to-b from-[#171717] to-black p-5 transition-all duration-300 sm:h-[280px] sm:p-6 ${
                       isActive ? "border-[#A87935]" : "border-[#684522]/70"
                     }`}>
                     {/* Card Pointer */}
@@ -162,7 +191,7 @@ const Testimonials = () => {
                     </div>
 
                     {/* Review Text */}
-                    <p className="mt-5 max-w-[450px] text-[13px] font-medium leading-[1.6] text-[#D2D2D2]">
+                    <p className="mt-4 max-w-[450px] text-[12px] font-medium leading-[1.6] text-[#D2D2D2] sm:mt-5 sm:text-[13px]">
                       {testimonial.review}
                     </p>
                   </div>
@@ -209,7 +238,11 @@ const Testimonials = () => {
                 key={index}
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                aria-label={`Show testimonials ${index + 1} and ${index + 2}`}
+                aria-label={
+                  isDesktop
+                    ? `Show testimonials ${index + 1} and ${index + 2}`
+                    : `Show testimonial ${index + 1}`
+                }
                 className="absolute top-1/2 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center"
                 style={{
                   left: `${(index / maxIndex) * 100}%`,

@@ -102,20 +102,19 @@ const WhoCanBenefit = () => {
             </p>
           </div>
 
-          {/* CTA Button */}
           <Link
             href="#contact"
-            className="group relative inline-flex h-[52px] w-[160px] shrink-0 items-center justify-center gap-2 overflow-hidden rounded-[12px] border border-[#FE6511]/60 bg-[linear-gradient(180deg,#FF8A3D_0%,#FE6511_100%)] px-6 py-3 font-sans text-[13px] font-semibold text-white shadow-[0px_4px_4px_0px_rgba(255,138,61,0.16),0px_24px_32px_0px_rgba(255,138,61,0.2),inset_0px_1px_4px_2px_rgba(255,237,219,0.35),inset_0px_1px_16px_2px_rgba(255,237,219,0.2)] transition-all duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-[0px_8px_24px_rgba(255,138,61,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A3D] focus-visible:ring-offset-4 focus-visible:ring-offset-black active:translate-y-0">
-            {/* Button Background */}
+            className="group relative inline-flex h-[56px] w-[160px] shrink-0 items-center justify-center gap-2 overflow-hidden rounded-[12px] border border-[#FE6511]/50 bg-[linear-gradient(180deg,#FF8A3D_0%,#FE6511_100%)] px-7 py-3 font-sans text-[13px] font-semibold text-white shadow-[0px_4px_4px_0px_#FF8A3D29,0px_24.72px_32.26px_0px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] transition-all duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-[0px_8px_28px_#FF8A3D70] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A3D] focus-visible:ring-offset-4 focus-visible:ring-offset-black active:translate-y-0">
+            {/* Button Background Image */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0">
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
               <Image
                 src="/images/childpanel/button-bg.png"
                 alt=""
                 fill
                 sizes="160px"
-                className="object-cover opacity-40 mix-blend-overlay transition-transform duration-500 group-hover:scale-110"
+                className="scale-100 object-cover opacity-40 mix-blend-plus-lighter transition-transform duration-500 ease-out group-hover:scale-110"
               />
             </span>
 

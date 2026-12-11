@@ -1,5 +1,9 @@
+"use client";
+
 import { ArrowUpRight, LockKeyhole } from "lucide-react";
 import Image from "next/image";
+
+import { useState } from "react";
 
 const steps = [
   {
@@ -42,6 +46,7 @@ const steps = [
 ];
 
 export default function HowItWorks() {
+  const [hoveredButton, setHoveredButton] = useState<string | null>(null);
   return (
     <section className="relative mx-auto mt-0 w-full max-w-[1920px] overflow-hidden border-0 bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
       <div className="relative mx-auto min-h-0 w-full max-w-[1920px] overflow-hidden bg-[#141212] pb-14 sm:pb-16 lg:min-h-[1205px] lg:pb-0 dark:bg-[#141212]">
@@ -91,11 +96,11 @@ export default function HowItWorks() {
           </div>
 
           {/* Steps Grid */}
-          <div className="relative z-10 mt-2 grid w-full grid-cols-1 justify-items-center gap-x-6 gap-y-5 sm:mt-4 sm:gap-y-6 lg:mt-10 lg:grid-cols-2 lg:justify-items-stretch lg:gap-x-[66px] lg:gap-y-[52px]">
+          <div className="relative z-10 mt-2 grid w-full grid-cols-1 justify-items-stretch gap-x-[66px] gap-y-5 sm:mt-4 sm:gap-y-6 lg:mt-10 lg:grid-cols-2 lg:justify-items-start lg:gap-y-[52px]">
             {steps.map((step) => (
               <div
                 key={step.number}
-                className="group relative isolate flex min-h-[190px] w-full max-w-[420px] flex-col items-start gap-4 overflow-visible rounded-[14px] border border-[#8C704F]/70 bg-[#231F20] px-5 py-5 transition-all duration-300 hover:-translate-y-2 hover:border-[#FF8A3D]/80 hover:shadow-[0_12px_35px_rgba(255,138,61,0.13)] sm:min-h-[205px] sm:gap-5 sm:rounded-[16px] sm:px-7 sm:py-6 lg:h-[234px] lg:min-h-0 lg:max-w-none lg:gap-6 lg:rounded-[20px] lg:px-10 lg:py-8">
+                className="group relative isolate flex min-h-[190px] w-full max-w-[340px] flex-col items-start gap-4 overflow-visible rounded-[14px] border border-[#8C704F]/70 bg-[#231F20] px-5 py-5 transition-all duration-300 hover:-translate-y-2 hover:border-[#FF8A3D]/80 hover:shadow-[0_12px_35px_rgba(255,138,61,0.13)] sm:min-h-[205px] sm:w-[85%] sm:max-w-[380px] sm:gap-5 sm:rounded-[16px] sm:px-6 sm:py-6 lg:h-[234px] lg:min-h-0 lg:w-[667px] lg:max-w-full lg:gap-6 lg:rounded-[20px] lg:px-10 lg:py-8">
                 {/* Card Background */}
                 <div
                   className="pointer-events-none absolute inset-0 z-0 rounded-[14px] bg-[url('/images/howitworks/bg-abstract.png')] bg-left-top bg-repeat opacity-40 transition-opacity duration-500 group-hover:opacity-70 sm:rounded-[16px] lg:rounded-[20px]"
@@ -118,21 +123,42 @@ export default function HowItWorks() {
                   </p>
                 </div>
 
-                {/* Card Button */}
                 <button
                   type="button"
-                  className={`group/button relative z-10 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[9px] border px-4 py-2 text-[11px] font-semibold transition-all duration-300 hover:-translate-y-1 active:translate-y-0 active:scale-[0.97] sm:min-h-[48px] sm:rounded-[10px] sm:px-5 sm:text-[12px] lg:h-[56px] lg:min-h-0 lg:rounded-[12px] lg:px-7 lg:py-3 lg:text-[14px] ${
+                  onMouseEnter={() => setHoveredButton(step.number)}
+                  onMouseLeave={() => setHoveredButton(null)}
+                  onFocus={() => setHoveredButton(step.number)}
+                  onBlur={() => setHoveredButton(null)}
+                  className={`group/button relative z-10 inline-flex min-h-[42px] items-center justify-center gap-2 overflow-hidden rounded-[9px] border px-4 py-2 text-[11px] font-semibold transition-all duration-300 hover:-translate-y-1 active:translate-y-0 active:scale-[0.97] sm:min-h-[48px] sm:rounded-[10px] sm:px-5 sm:text-[12px] lg:h-[56px] lg:min-h-0 lg:rounded-[12px] lg:px-7 lg:py-3 lg:text-[14px] ${
                     step.primary
                       ? "border-[#FFB36B] bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] text-white shadow-[0_4px_4px_rgba(255,138,61,0.16),0_12px_24px_rgba(255,138,61,0.2),inset_0_1px_16px_2px_rgba(255,237,219,0.45)] hover:brightness-110 hover:shadow-[0_8px_28px_rgba(255,138,61,0.35)]"
                       : "border-[#C8A15D]/80 bg-transparent text-[#FF8A3D] hover:border-[#FF8A3D] hover:bg-[#FF8A3D]/10 hover:shadow-[0_6px_20px_rgba(255,138,61,0.12)]"
                   }`}>
+                  {/* Button Background Image */}
+                  {(step.number !== "I" ||
+                    hoveredButton === null ||
+                    hoveredButton === "I") && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-0"
+                      style={{
+                        backgroundImage:
+                          "url('/images/herostats/button-bg.png')",
+                        backgroundRepeat: "repeat",
+                        backgroundSize: "auto",
+                        opacity: 0.4,
+                        mixBlendMode: "plus-lighter",
+                      }}
+                    />
+                  )}
+
                   {step.icon && (
                     <LockKeyhole
                       size={14}
-                      className="transition-transform duration-300 group-hover/button:rotate-[-8deg] group-hover/button:scale-110"
+                      className="relative z-10 transition-transform duration-300 group-hover/button:rotate-[-8deg] group-hover/button:scale-110"
                     />
                   )}
-                  <span>{step.button}</span>
+                  <span className="relative z-10">{step.button}</span>
                 </button>
               </div>
             ))}

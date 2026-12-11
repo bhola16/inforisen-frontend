@@ -32,9 +32,9 @@ const StoryBehind = () => {
       {/* Main Content Container */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col items-center justify-between gap-12 lg:h-[580px] lg:flex-row lg:gap-8">
         {/* Left Content */}
-        <div className="flex w-full max-w-[520px] shrink-0 flex-col items-start gap-6 sm:gap-7 lg:gap-8">
+        <div className="flex w-full max-w-[520px] shrink-0 flex-col items-center gap-6 text-center sm:gap-7 lg:items-start lg:gap-8 lg:text-left">
           {/* Heading Content */}
-          <div className="flex w-full flex-col items-start">
+          <div className="flex w-full flex-col items-center lg:items-start">
             {/* Decorative Stars */}
             <div
               aria-hidden="true"
@@ -64,7 +64,8 @@ const StoryBehind = () => {
             </h2>
 
             {/* Story Description */}
-            <div className="mt-3 flex w-full flex-col gap-2 font-sans text-[13px] font-medium leading-[150%] text-[#D2D2D2] sm:text-[14px]">
+
+            <div className="mt-3 flex w-full flex-col gap-2 text-center font-sans text-[13px] font-medium leading-[150%] text-[#D2D2D2] sm:text-[14px] lg:text-left">
               <p>
                 Inforisen started in 2020 after our founder experienced
                 overpriced panels, frequent scams, slow delivery, and poor
@@ -116,7 +117,7 @@ const StoryBehind = () => {
         </div>
 
         {/* Right Illustration */}
-        <div className="relative flex w-full max-w-[639px] shrink-0 items-center justify-center lg:h-[580px] lg:w-[639px]">
+        <div className="relative flex w-full max-w-[550px] shrink-0 items-center justify-center lg:h-[580px] lg:w-[639px]">
           <Image
             src="/images/story/b-ring.png"
             alt="Inforisen Bitcoin illustration"

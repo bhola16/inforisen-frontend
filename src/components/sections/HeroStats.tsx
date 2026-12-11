@@ -36,18 +36,18 @@ const stats = [
 
 export default function HeroStats() {
   return (
-    <section className="relative flex  max-w-[1920px] mx-auto flex-col items-center overflow-hidden bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
-      {/* First Container - Global Leader in SMM */}
-      <div className="relative flex min-h-[395px] w-full max-w-[1920px] items-center justify-center bg-[#141212] px-5 py-1 transition-colors duration-300 dark:bg-[#141212] sm:px-8 md:px-12 lg:min-h-[395px] lg:py-[80px]">
-        {/* Content Container - 1660px */}
-        <div className="relative h-[330px] w-full max-w-[1660px] py-[72px]">
+    <section className="relative mx-auto flex w-full max-w-[1920px] flex-col items-center overflow-hidden bg-black text-white transition-colors duration-300">
+      {/* First Container - Global Leader in SMM (1920px x 395px, bg-black, px-260px, py-80px) */}
+      <div className="relative flex min-h-[395px] w-full max-w-[1920px] items-center justify-center bg-black px-5 py-12 transition-colors duration-300 sm:px-8 md:px-12 lg:h-[395px] lg:px-16 lg:py-[80px] 2xl:px-[260px]">
+        {/* Inner Content Container */}
+        <div className="relative flex w-full max-w-[1400px] items-center justify-center">
           {/* Bottom Left Star */}
           <Image
             src="/images/herostats/star.png"
             alt=""
             width={18}
             height={18}
-            className="pointer-events-none absolute bottom-0 left-0 z-0 h-auto w-[18px] opacity-80 transition-all duration-500 hover:rotate-45 hover:scale-125"
+            className="pointer-events-none absolute -bottom-6 left-0 z-0 h-auto w-[18px] opacity-80 transition-all duration-500 hover:rotate-45 hover:scale-125"
           />
 
           {/* Right Star */}
@@ -65,11 +65,11 @@ export default function HeroStats() {
             alt=""
             width={18}
             height={18}
-            className="pointer-events-none absolute left-[52%] top-0 z-0 h-auto w-[18px] opacity-80 transition-all duration-500"
+            className="pointer-events-none absolute -top-6 left-[52%] z-0 h-auto w-[18px] opacity-80 transition-all duration-500"
           />
 
-          {/* Main Content Container - 1400px */}
-          <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10 2xl:grid-cols-[585px_585px] 2xl:justify-between 2xl:gap-0">
+          {/* Main Content Container - 1400px with 231px gap on 2xl */}
+          <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10 2xl:grid-cols-[584.5px_584.5px] 2xl:gap-[231px]">
             {/* Left Content */}
             <div className="flex w-full min-w-0 flex-col items-start">
               {/* Badge */}
@@ -128,15 +128,52 @@ export default function HeroStats() {
                 actually leaves room for profit.
               </p>
 
-              {/* Get In Touch Button */}
+              {/* Get In Touch Button (matches Starting Prices button) */}
               <div className="relative inline-flex flex-col items-center">
                 <button
                   type="button"
-                  className="group inline-flex h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-[#FFB36B] bg-gradient-to-b from-[#FFAD70] to-[#F66F28] px-5 text-[13px] font-semibold text-white shadow-[0_8px_24px_rgba(255,138,61,0.35)] transition-all duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-[0_12px_30px_rgba(255,138,61,0.5)] active:translate-y-0 active:scale-95">
-                  <span>Get In Touch</span>
+                  className="group relative inline-flex h-[56px] w-[176px] shrink-0 cursor-pointer items-center justify-center gap-[8px] overflow-hidden rounded-[12px] px-[28px] py-[12px] text-[14px] font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-[0_12px_35px_rgba(255,138,61,0.55)] active:translate-y-0 active:scale-95"
+                  style={{
+                    opacity: 1,
+                    background:
+                      "linear-gradient(180deg, #FF8A3D 0%, #FE6511 100%)",
+                    boxShadow:
+                      "0px 4px 4px 0px #FF8A3D29, 0px 24.72px 32.26px 0px #FF8A3D33, inset 0px 1px 4px 2px #FFEDDB, inset 0px 1px 16px 2px #FFEDDB",
+                  }}>
+                  {/* Masked Gradient Border Layer */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-10 rounded-[12px]"
+                    style={{
+                      padding: "1px",
+                      background:
+                        "linear-gradient(180deg, rgba(254, 101, 17, 0.5) 0%, rgba(255, 138, 61, 0.5) 100%), radial-gradient(63.87% 50% at 52.08% 100%, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%)",
+                      WebkitMask:
+                        "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                      WebkitMaskComposite: "xor",
+                      maskComposite: "exclude",
+                    }}
+                  />
+
+                  {/* button-bg.png: Scale Tile, Opacity 40%, Blend Plus lighter */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-0"
+                    style={{
+                      backgroundImage: "url('/images/herostats/button-bg.png')",
+                      backgroundRepeat: "repeat",
+                      backgroundSize: "auto",
+                      opacity: 0.4,
+                      mixBlendMode: "plus-lighter",
+                    }}
+                  />
+
+                  <span className="relative z-20 whitespace-nowrap">
+                    Get In Touch
+                  </span>
                   <ArrowUpRight
                     size={16}
-                    className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                    className="relative z-20 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                   />
                 </button>
 
@@ -153,40 +190,29 @@ export default function HeroStats() {
         </div>
       </div>
 
-      {/* Second Container - Statistics */}
-      <div className="relative flex min-h-[500px] w-full max-w-[1920px] items-center justify-center overflow-hidden bg-[#141212] px-5 py-12 transition-colors duration-300 dark:bg-[#141212] sm:px-8 md:px-12 lg:min-h-[672px] lg:py-[76px]">
-        {/* Left Edge Star Image */}
-        <Image
-          src="/images/herostats/star-left.png"
-          alt=""
-          width={670}
-          height={720}
-          className="pointer-events-none absolute left-0 top-1/2 z-0 h-auto w-[200px] -translate-y-1/2 object-contain object-left transition-transform duration-700 hover:scale-105 sm:w-[320px] md:w-[420px] lg:w-[520px] 2xl:w-[670px]"
-        />
+      {/* Second Container - Full 1920px x 672px with star-bg.png background */}
+      <div className="relative flex min-h-[500px] w-full max-w-[1920px] flex-col items-center justify-center gap-[10px] overflow-hidden bg-[#141212] px-5 pb-5 pt-10 transition-colors duration-300 sm:px-8 md:px-12 lg:h-[672px] lg:px-16 lg:pb-[20px] lg:pt-12 2xl:px-[260px]">
+        {/* Full 1920px Background Image */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full">
+          <Image
+            src="/images/herostats/star-bg.png"
+            alt=""
+            fill
+            sizes="1920px"
+            className="h-full w-full object-cover object-center opacity-100"
+          />
+        </div>
 
-        {/* Right Edge Star Image */}
-        <Image
-          src="/images/herostats/star-right.png"
-          alt=""
-          width={670}
-          height={720}
-          className="pointer-events-none absolute right-0 top-1/2 z-0 h-auto w-[200px] -translate-y-1/2 object-contain object-right transition-transform duration-700 hover:scale-105 sm:w-[320px] md:w-[420px] lg:w-[520px] 2xl:w-[670px]"
-        />
-
-        {/* Inner Stats & Button Container - 1400px */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[1401px] flex-col items-center gap-10 sm:gap-[60px] lg:min-h-[519px]">
-          {/* Stats Cards Grid */}
-          <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[31px] 2xl:grid-cols-4">
-            {stats.map((stat, index) => (
+        {/* Second Content Container: 1401px width, 519px height, gap 60px */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1401px] flex-col items-center gap-[60px] lg:min-h-[519px]">
+          {/* Cards Container: 1401px width, 403px height, gap 31px */}
+          <div className="grid w-full max-w-[1401px] grid-cols-1 gap-[31px] sm:grid-cols-2 lg:min-h-[403px] lg:grid-cols-3">
+            {stats.map((stat) => (
               <div
                 key={stat.title}
-                className={`group relative flex h-[186px] w-full min-w-0 cursor-default flex-col items-center justify-center overflow-hidden rounded-[12px] border border-[#68442D]/70 bg-[#171514]/95 px-4 shadow-[inset_0_1px_5px_rgba(255,255,255,0.04)] transition-all duration-300 hover:-translate-y-2 hover:border-[#FF8A3D] hover:shadow-[0_12px_35px_rgba(255,138,61,0.18),inset_0_1px_5px_rgba(255,255,255,0.08)] ${
-                  index === 4
-                    ? "2xl:col-start-2"
-                    : index === 5
-                      ? "2xl:col-start-3"
-                      : ""
-                }`}>
+                className="group relative flex h-[186px] w-full min-w-0 cursor-default flex-col items-center justify-center overflow-hidden rounded-[12px] border border-[#68442D]/70 bg-[#171514]/95 px-4 shadow-[inset_0_1px_5px_rgba(255,255,255,0.04)] transition-all duration-300 hover:-translate-y-2 hover:border-[#FF8A3D] hover:shadow-[0_12px_35px_rgba(255,138,61,0.18),inset_0_1px_5px_rgba(255,255,255,0.08)]">
                 {/* Card Orange Glow */}
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(255,138,61,0.35),transparent_55%)] opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
 
@@ -198,7 +224,7 @@ export default function HeroStats() {
                   alt=""
                   width={50}
                   height={50}
-                  className="relative z-10 mb-3 h-[36px] w-[36px] object-contain transition-all duration-500 group-hover:scale-125 group-hover:-translate-y-1 group-hover:drop-shadow-[0_0_12px_rgba(255,138,61,0.5)]"
+                  className="relative z-10 mb-3 h-[36px] w-[36px] object-contain transition-all duration-500 group-hover:-translate-y-1 group-hover:scale-125 group-hover:drop-shadow-[0_0_12px_rgba(255,138,61,0.5)]"
                 />
 
                 {/* Card Title */}
@@ -214,20 +240,54 @@ export default function HeroStats() {
             ))}
           </div>
 
-          {/* Starting Prices Button */}
+          {/* Starting Prices Button: 280px x 56px, padding 12px 24px, gap 8px, radius 12px */}
           <button
             type="button"
-            className="group inline-flex h-[56px] w-full max-w-[270px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[11px] border border-[#FFB36B] bg-gradient-to-b from-[#FFAD70] to-[#F66F28] text-[14px] font-semibold text-white shadow-[0_8px_30px_rgba(255,138,61,0.4)] transition-all duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-[0_12px_35px_rgba(255,138,61,0.55)] active:translate-y-0 active:scale-95">
-            <span>Starting Prices</span>
+            className="group relative inline-flex h-[56px] w-full max-w-[280px] shrink-0 cursor-pointer items-center justify-center gap-[8px] overflow-hidden rounded-[12px] px-[24px] py-[12px] text-[14px] font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-[0_12px_35px_rgba(255,138,61,0.55)] active:translate-y-0 active:scale-95 sm:w-[280px]"
+            style={{
+              opacity: 1,
+              background: "linear-gradient(180deg, #FF8A3D 0%, #FE6511 100%)",
+              boxShadow:
+                "0px 4px 4px 0px #FF8A3D29, 0px 24.72px 32.26px 0px #FF8A3D33, inset 0px 1px 4px 2px #FFEDDB, inset 0px 1px 16px 2px #FFEDDB",
+            }}>
+            {/* Masked Gradient Border Layer */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-10 rounded-[12px]"
+              style={{
+                padding: "1px",
+                background:
+                  "linear-gradient(180deg, rgba(254, 101, 17, 0.5) 0%, rgba(255, 138, 61, 0.5) 100%), radial-gradient(63.87% 50% at 52.08% 100%, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%)",
+                WebkitMask:
+                  "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                WebkitMaskComposite: "xor",
+                maskComposite: "exclude",
+              }}
+            />
+
+            {/* button-bg.png: Scale Tile, Opacity 40%, Blend Plus lighter */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0"
+              style={{
+                backgroundImage: "url('/images/herostats/button-bg.png')",
+                backgroundRepeat: "repeat",
+                backgroundSize: "auto",
+                opacity: 0.4,
+                mixBlendMode: "plus-lighter",
+              }}
+            />
+
+            <span className="relative z-20 whitespace-nowrap">
+              Starting Prices
+            </span>
             <ArrowUpRight
               size={17}
-              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              className="relative z-20 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
             />
           </button>
         </div>
       </div>
-
-      <section className="relative flex w-full max-w-[1920px] flex-col items-center overflow-hidden bg-[#141212] pb-0 text-white transition-colors duration-300 dark:bg-[#141212]" />
     </section>
   );
 }

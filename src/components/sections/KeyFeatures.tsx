@@ -56,14 +56,14 @@ const KeyFeatures = () => {
   return (
     <section className="relative mx-auto max-w-[1920px] overflow-hidden bg-[#0A0807] text-white">
       {/* Main Section Container */}
-      <div className="relative mx-auto flex min-h-0 w-full max-w-[1920px] items-center justify-center bg-[url('/images/features/main-bg.jpg')] bg-cover bg-center bg-no-repeat px-4 py-14 sm:px-6 sm:py-16 md:px-8 lg:min-h-[914px] lg:px-12 lg:py-[79px] 2xl:px-[260px]">
+      <div className="relative mx-auto flex min-h-0 w-full max-w-[1920px] items-center justify-center bg-[url('/images/features/main-bg.jpg')] bg-cover bg-center bg-no-repeat px-4 py-14 sm:px-6 sm:py-16 md:px-8 lg:min-h-[914px] lg:px-10 lg:py-[79px] 2xl:px-[200px]">
         {/* Ambient Orange Side Glows */}
         <div className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-[#FF8A3D]/10 blur-[130px]" />
 
         <div className="pointer-events-none absolute -right-32 top-1/3 h-[420px] w-[420px] rounded-full bg-[#FF8A3D]/10 blur-[130px]" />
 
         {/* Content Container */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col items-center justify-between gap-8 sm:gap-10 lg:min-h-[666px] lg:gap-[60px]">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1500px] flex-col items-center justify-between gap-8 sm:gap-10 lg:min-h-[666px] lg:gap-[60px]">
           {/* Top Header Block */}
           <div className="flex w-full flex-col items-center text-center">
             {/* Decorative Stars */}
@@ -98,7 +98,7 @@ const KeyFeatures = () => {
           </div>
 
           {/* Feature Cards */}
-          <div className="grid w-full grid-cols-1 justify-items-center gap-4 sm:gap-5 md:grid-cols-1 lg:grid-cols-3 lg:justify-items-stretch lg:gap-[20px]">
+          <div className="grid w-full grid-cols-1 justify-items-center gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 lg:justify-items-stretch lg:gap-[40px]">
             {visibleFeatures.map((feature) => (
               <div
                 key={feature.title}

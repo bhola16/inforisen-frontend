@@ -1,8 +1,8 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 const advantages = [
   {
@@ -65,7 +65,7 @@ const starSizes = [10, 20, 30, 20, 10];
 
 const Advantages = () => {
   return (
-    <section className="relative isolate mx-auto w-full max-w-[1920px] overflow-hidden bg-black px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-20 2xl:px-[260px]">
+    <section className="relative isolate mx-auto w-full max-w-[1920px] overflow-hidden bg-black px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-20 2xl:px-[150px]">
       {/* Section Background */}
       <div
         aria-hidden="true"
@@ -128,11 +128,11 @@ const Advantages = () => {
         </div>
 
         {/* Advantages Cards */}
-        <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-[30px]">
-          {advantages.map((advantage, index) => (
+        <div className="grid w-full grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-[30px]">
+          {advantages.map((advantage) => (
             <article
               key={advantage.title}
-              className="group relative flex min-h-[340px] w-full flex-col items-start gap-5 overflow-hidden rounded-[20px] p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0px_12px_35px_rgba(255,138,61,0.16)] sm:min-h-[350px] sm:p-7 lg:h-[370px] lg:min-h-0 lg:p-8"
+              className="group relative flex min-h-[250px] w-full max-w-[340px] flex-col items-start gap-3 overflow-hidden rounded-[16px] p-4 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0px_12px_35px_rgba(255,138,61,0.16)] sm:min-h-[260px] sm:max-w-[280px] sm:gap-3 sm:rounded-[16px] sm:p-4 lg:h-[340px] lg:min-h-0 lg:max-w-none lg:gap-4 lg:rounded-[20px] lg:p-8"
               style={{
                 background:
                   "linear-gradient(180deg, #010101 20.03%, rgba(255, 138, 61, 0.32) 293.36%)",
@@ -159,26 +159,26 @@ const Advantages = () => {
               />
 
               {/* Card Content */}
-              <div className="relative z-10 flex w-full flex-1 flex-col items-start gap-5 sm:gap-6">
+              <div className="relative z-10 flex w-full flex-1 flex-col items-start gap-3 sm:gap-4 lg:gap-6">
                 {/* Icon */}
-                <div className="relative flex h-[80px] w-[80px] shrink-0 items-center justify-center overflow-hidden rounded-[12px] border border-[#FF8A3D]/30 bg-white/[0.04] transition-all duration-300 group-hover:scale-105 group-hover:border-[#FF8A3D]/70 group-hover:bg-white/[0.08]">
+                <div className="relative flex h-[60px] w-[60px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-[#FF8A3D]/30 bg-white/[0.04] transition-all duration-300 group-hover:scale-105 group-hover:border-[#FF8A3D]/70 group-hover:bg-white/[0.08] sm:h-[68px] sm:w-[68px] lg:h-[80px] lg:w-[80px] lg:rounded-[12px]">
                   <Image
                     src={advantage.icon}
                     alt=""
                     width={56}
                     height={56}
                     sizes="56px"
-                    className="h-[56px] w-[56px] object-contain transition-transform duration-300 group-hover:scale-110"
+                    className="h-[42px] w-[42px] object-contain transition-transform duration-300 group-hover:scale-110 sm:h-[48px] sm:w-[48px] lg:h-[56px] lg:w-[56px]"
                   />
                 </div>
 
                 {/* Title and Description */}
-                <div className="flex w-full flex-col gap-2">
-                  <h3 className="font-sans text-[16px] font-semibold leading-[150%] text-[#FF8A3D] sm:text-[17px]">
+                <div className="flex w-full flex-col gap-1.5 sm:gap-2">
+                  <h3 className="font-sans text-[14px] font-semibold leading-[150%] text-[#FF8A3D] sm:text-[15px] lg:text-[17px]">
                     {advantage.title}
                   </h3>
 
-                  <p className="font-sans text-[12px] font-medium leading-[150%] text-[#D2D2D2] sm:text-[13px]">
+                  <p className="font-sans text-[11px] font-medium leading-[150%] text-[#D2D2D2] sm:text-[12px] lg:text-[13px]">
                     {advantage.description}
                   </p>
                 </div>

@@ -30,10 +30,9 @@ const AffiliateChildPanel = () => {
       />
 
       {/* Main Container */}
-      <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center justify-items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 md:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,557px)] lg:justify-items-stretch lg:gap-10 lg:px-10 lg:py-20 xl:px-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center justify-items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 md:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,557px)] lg:justify-items-stretch lg:gap-10 lg:px-8 lg:py-20">
         {/* Left Content */}
-        <div className="flex w-full min-w-0 max-w-[560px] flex-col items-center gap-7 text-center sm:gap-8 lg:items-start lg:text-left">
-          {/* Heading & Description */}
+        <div className="flex w-full min-w-0 max-w-[80%] flex-col items-center gap-7 text-center sm:gap-8 lg:items-start lg:text-left">
           <div className="flex w-full min-w-0 flex-col items-center gap-3 lg:items-start">
             {/* Decorative Stars */}
             <div
@@ -55,7 +54,7 @@ const AffiliateChildPanel = () => {
             </div>
 
             {/* Badge */}
-            <span className="w-fit rounded-md border border-[#FF8A3D]/60 bg-[#FF8A3D]/10 px-3 py-1 font-sans text-[10px] font-semibold tracking-[1px] text-[#FF8A3D] transition-colors duration-300 hover:border-[#FF8A3D] hover:bg-[#FF8A3D]/20">
+            <span className="w-fit rounded-md border border-[#FF8A3D]/60 bg-[#FF8A3D]/10 px-3 py-1 font-sans text-[10px] font-semibold tracking-[1px] text-[#FF8A3D] transition-all duration-300 hover:scale-105 hover:border-[#FF8A3D] hover:bg-[#FF8A3D]/20">
               Affiliate &amp; Child Panel
             </span>
 
@@ -101,27 +100,27 @@ const AffiliateChildPanel = () => {
 
         {/* Right Illustration Container */}
         <div className="relative mx-auto w-full max-w-[557px] lg:justify-self-end">
-          <div className="relative aspect-[557/586] w-full">
-            {/* Background Container */}
+          <div className="group/illustration relative aspect-[557/586] w-full">
+            {/* Orange Background */}
             <div
               aria-hidden="true"
-              className="absolute left-[11.85%] top-[13.82%] z-0 aspect-square w-[75.22%] rounded-[24px] bg-[linear-gradient(90deg,#D87F16_0%,#FF6B00_50.48%,#82330C_100%)] shadow-[0px_8px_32px_0px_#FF6B0080] transition-transform duration-700 hover:scale-[1.02] sm:rounded-[32px] lg:rounded-[40px]"
+              className="absolute bottom-[10.96%] left-[11.85%] z-0 aspect-square w-[75.22%] rounded-[24px] bg-[linear-gradient(90deg,#D87F16_0%,#FF6B00_50.48%,#82330C_100%)] shadow-[0px_8px_32px_0px_#FF6B0080] transition-all duration-700 ease-out group-hover/illustration:scale-[1.04] group-hover/illustration:shadow-[0px_12px_50px_#FF6B00A0] sm:rounded-[32px] lg:rounded-[40px]"
             />
 
             {/* Girl Image */}
-            <div className="absolute left-[19.57%] top-0 z-10 h-[85.32%] w-[59.78%] transition-transform duration-700 hover:-translate-y-2">
+            <div className="absolute bottom-[10.96%] left-[19.57%] z-10 h-[85.32%] w-[59.78%] transition-all duration-700 ease-out hover:bottom-[10.7%] hover:-translate-y-2 hover:scale-[1.06] hover:drop-shadow-[0px_15px_35px_#FF6B0080]">
               <Image
                 src="/images/story/girl-img.png"
                 alt="Affiliate program representative"
                 fill
                 priority
                 sizes="(max-width: 640px) 60vw, (max-width: 1024px) 50vw, 333px"
-                className="object-contain object-bottom drop-shadow-[0px_8px_32px_#FF6B0080]"
+                className="object-contain object-bottom"
               />
             </div>
 
             {/* Left Bottom Decoration */}
-            <div className="absolute -left-[2.87%] top-[51.88%] z-20 aspect-square w-[47.4%] animate-[float_5s_ease-in-out_infinite]">
+            <div className="absolute -left-[3.87%] top-[58.88%] z-20 aspect-square w-[47.4%] animate-[float_5s_ease-in-out_infinite] transition-all duration-500 ease-out hover:scale-110 hover:drop-shadow-[0px_8px_20px_#FF8A3D80] motion-reduce:animate-none motion-reduce:transition-none">
               <Image
                 src="/images/story/left-bottom-icon.png"
                 alt=""
@@ -132,38 +131,18 @@ const AffiliateChildPanel = () => {
             </div>
 
             {/* Top Right Decoration */}
-            <div className="absolute left-[56.37%] top-[4.61%] z-20 aspect-square w-[40.04%] animate-[float_6s_ease-in-out_infinite]">
+            <div className="absolute left-[56.37%] top-[9.61%] z-20 aspect-square w-[40.04%] animate-[float_6s_ease-in-out_infinite] transition-all duration-500 ease-out hover:scale-110 hover:drop-shadow-[0px_8px_20px_#FF8A3D80] motion-reduce:animate-none motion-reduce:transition-none">
               <Image
                 src="/images/story/top-right-icon.png"
                 alt=""
                 fill
                 sizes="(max-width: 640px) 40vw, 223px"
-                className="-scale-x-100 object-contain"
+                className="object-contain"
               />
             </div>
           </div>
         </div>
       </div>
-
-      {/* Floating Animation */}
-      <style jsx>{`
-        @keyframes float {
-          0%,
-          100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(-12px);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          * {
-            animation: none !important;
-            transition: none !important;
-          }
-        }
-      `}</style>
     </section>
   );
 };
