@@ -28,19 +28,31 @@ export default function Navbar() {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
+const handleNavClick = (href: string) => {
+  setMenuOpen(false);
+
+  requestAnimationFrame(() => {
+    const target = document.getElementById(href.replace("#", ""));
+
+    target?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+};
+
   return (
-    <header className="fixed inset-x-0 max-w-[1920px] mx-auto top-0 z-[99] w-full border-b border-white/10 bg-[#332A26] text-white shadow-sm transition-colors duration-300 dark:bg-[#231F20]">
+    <header className="fixed inset-x-0 top-0 z-[99] mx-auto w-full max-w-[1920px] border-b border-white/20 bg-black text-white shadow-sm transition-colors duration-300">
       {/* Main Container - 1920px */}
-      <div className="mx-auto  max-w-[1920px] px-5 sm:px-8 md:px-12 lg:px-0">
+      <div className="mx-auto max-w-[1920px] px-5 sm:px-8 md:px-12 lg:px-0">
         {/* Content Container - 1400px */}
-        <nav className="relative mx-auto flex min-h-[68px] w-full max-w-[1400px] items-center justify-between gap-6">
+        <nav className="relative mx-auto flex min-h-[80px] w-full max-w-[1400px] items-center justify-between gap-6">
           {/* Logo */}
           <Link
             href="#home"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => handleNavClick("#home")}
             className="group flex shrink-0 items-center text-xl font-bold tracking-tight transition-all duration-300 hover:scale-[1.03] hover:text-[#FF8A3D] sm:text-2xl">
             Inforisen
-            <span className="ml-1 h-1 w-1 rounded-full bg-[#FF8A3D] transition-all duration-300 group-hover:scale-[2.5]" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -49,6 +61,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
+                onClick={() => handleNavClick(link.href)}
                 className="group relative whitespace-nowrap py-2 text-sm font-medium transition-colors duration-300 hover:text-[#FF8A3D]">
                 {link.name}
                 <span className="absolute bottom-0 left-0 h-[2px] w-0 rounded-full bg-[#FF8A3D] transition-all duration-300 ease-out group-hover:w-full" />
@@ -60,7 +73,7 @@ export default function Navbar() {
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
             {/* Sign In */}
             <Link
-              href="/sign-in"
+              href="/#sign-in"
               className="group flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-2 text-sm font-medium transition-all duration-300 hover:bg-white/10 hover:text-[#FF8A3D]">
               <LockKeyhole
                 size={15}
@@ -114,7 +127,7 @@ export default function Navbar() {
 
           {/* Mobile Navigation */}
           <div
-            className={`absolute left-0 right-0 top-full overflow-hidden border-b border-white/10 bg-[#332A26] text-white shadow-xl transition-all duration-300 ease-in-out dark:bg-[#231F20] lg:hidden ${
+            className={`absolute left-0 right-0 top-full overflow-hidden border-b border-white/10 bg-black text-white shadow-xl transition-all duration-300 ease-in-out lg:hidden ${
               menuOpen
                 ? "visible max-h-80 translate-y-0 opacity-100"
                 : "invisible max-h-0 -translate-y-2 opacity-0"
@@ -124,7 +137,7 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => handleNavClick(link.href)}
                   style={{
                     transitionDelay: menuOpen ? `${index * 35}ms` : "0ms",
                   }}
