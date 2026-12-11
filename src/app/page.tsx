@@ -25,7 +25,7 @@ export default function Home() {
       <HeroStats />
       <PanelServices />
       <HowItWorks />
-      {/* <PaymentMethods />
+      <PaymentMethods />
       <KeyFeatures />
       <StoryBehind/>
       <Advantages/>
@@ -38,7 +38,7 @@ export default function Home() {
       <FAQSection />
       <BlogSection />
       <PaymentGateways />
-      <Footer /> */}
+      <Footer />
     </main>
   );
 }
