@@ -69,12 +69,12 @@ export default function FAQSection() {
 
       {/* Main Content */}
       <div className="mx-auto flex min-h-[889px] w-full max-w-[1400px] items-center px-5 py-20 sm:px-8 lg:px-0">
-        <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-[520px_685px] lg:items-start lg:justify-between lg:gap-0">
+        <div className="grid w-full grid-cols-1 justify-items-center gap-12 lg:grid-cols-[520px_685px] lg:items-start lg:justify-items-stretch lg:justify-between lg:gap-0">
           {/* Left Content */}
-          <div className="flex w-full flex-col items-start gap-8">
-            <div className="flex w-full flex-col items-start gap-2">
+          <div className="flex w-full flex-col items-center gap-8 text-center lg:items-start lg:text-left">
+            <div className="flex w-full flex-col items-center gap-2 lg:items-start">
               {/* Decorative Stars */}
-              <div className="flex items-center gap-[2px] text-white">
+              <div className="flex items-center justify-center gap-[2px] text-white lg:justify-start">
                 {[10, 20, 30, 20, 10].map((size, index) => (
                   <span
                     key={index}
@@ -127,20 +127,18 @@ export default function FAQSection() {
           </div>
 
           {/* Right FAQ Accordion */}
-          <div className="flex w-full flex-col">
+          <div className="mx-auto flex w-full max-w-[685px] flex-col lg:mx-0">
             {faqs.map((faq, index) => {
               const isOpen = activeIndex === index;
-              const isNextOpen = activeIndex === index + 1;
 
               return (
                 <div
                   key={faq.question}
+                  onMouseEnter={() => setActiveIndex(index)}
                   className={`w-full overflow-hidden transition-all duration-300 ${
                     isOpen
                       ? "my-1 rounded-[16px] border-b-[0.5px] border-[#8C8C8C] bg-[linear-gradient(94.78deg,#FF8A3D_-10.05%,#C63508_118.93%)]"
-                      : isNextOpen
-                        ? ""
-                        : "border-b border-[#8F542E]/70"
+                      : "border-b border-[#8F542E]/70"
                   }`}>
                   <button
                     type="button"

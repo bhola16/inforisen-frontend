@@ -43,17 +43,16 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="relative mt-0  max-w-[1920px] mx-auto overflow-hidden border-0 bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
-      {/* Main Screen Container - 1920px */}
-      <div className="relative mx-auto min-h-[1205px] w-full max-w-[1920px] overflow-hidden bg-[#141212] dark:bg-[#141212]">
+    <section className="relative mx-auto mt-0 w-full max-w-[1920px] overflow-hidden border-0 bg-[#141212] text-white transition-colors duration-300 dark:bg-[#141212]">
+      <div className="relative mx-auto min-h-0 w-full max-w-[1920px] overflow-hidden bg-[#141212] pb-14 sm:pb-16 lg:min-h-[1205px] lg:pb-0 dark:bg-[#141212]">
         {/* Page Gradient Overlay */}
         <div
           className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-black/20 via-black/45 to-black/75"
           aria-hidden="true"
         />
 
-        {/* Main Content Container - 1400px, Centered */}
-        <div className="relative z-50 isolate mx-auto flex min-h-[1150px] w-full max-w-[1400px] flex-col items-center gap-[60px] px-5 pt-0 sm:px-8 lg:gap-[10px] lg:px-8">
+        {/* Main Content */}
+        <div className="relative z-50 isolate mx-auto flex min-h-0 w-full max-w-[1400px] flex-col items-center gap-8 px-4 pt-0 sm:gap-10 sm:px-6 md:px-8 lg:min-h-[1150px] lg:gap-[10px] lg:px-8">
           {/* World Background */}
           <div className="pointer-events-none absolute inset-0 z-0 transition-transform duration-700">
             <Image
@@ -66,27 +65,24 @@ export default function HowItWorks() {
             />
           </div>
 
-          {/* Heading Container */}
-          <div className="relative z-10 mt-15 flex w-full flex-col items-center gap-3 text-center">
-            {/* Decorative Stars */}
+          {/* Heading */}
+          <div className="relative z-10 mt-10 flex w-full flex-col items-center gap-3 text-center sm:mt-12 lg:mt-15">
             <div className="flex items-center justify-center gap-1 text-white transition-transform duration-500 hover:scale-110">
               {[10, 20, 30, 20, 10].map((size, index) => (
                 <span
                   key={index}
-                  className="flex items-center justify-center leading-none transition-all duration-300 hover:text-[#FF8A3D] hover:scale-125"
+                  className="flex items-center justify-center leading-none transition-all duration-300 hover:scale-125 hover:text-[#FF8A3D]"
                   style={{ fontSize: `${size}px` }}>
                   ✦
                 </span>
               ))}
             </div>
 
-            {/* Section Badge */}
-            <span className="rounded-[6px] border border-[#FF8A3D]/50 bg-[#231F20] px-3 py-[5px] text-[12px] font-semibold leading-[100%] tracking-[0.15em] text-[#FF8A3D] transition-all duration-300 hover:border-[#FF8A3D] hover:bg-[#FF8A3D]/10 hover:shadow-[0_0_18px_rgba(255,138,61,0.2)]">
+            <span className="rounded-[6px] border border-[#FF8A3D]/50 bg-[#231F20] px-2.5 py-[5px] text-[10px] font-semibold leading-[100%] tracking-[0.12em] text-[#FF8A3D] transition-all duration-300 hover:border-[#FF8A3D] hover:bg-[#FF8A3D]/10 hover:shadow-[0_0_18px_rgba(255,138,61,0.2)] sm:px-3 sm:text-[12px] sm:tracking-[0.15em]">
               How does SMM Panel Work?
             </span>
 
-            {/* Main Heading */}
-            <h2 className="flex w-full max-w-[675px] flex-col text-center font-mono text-[28px] font-medium leading-[140%] tracking-[-0.04em] text-white transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="flex w-full max-w-[675px] flex-col text-center font-mono text-[21px] font-medium leading-[1.4] tracking-[-0.04em] text-white transition-transform duration-300 hover:-translate-y-1 sm:text-[25px] lg:text-[28px]">
               <span>Want To Start Placing Orders On Our Panel?</span>
               <span className="text-[#FF8A3D] transition-colors duration-300 hover:text-[#FFB36B]">
                 Follow These Easy Steps.
@@ -95,29 +91,29 @@ export default function HowItWorks() {
           </div>
 
           {/* Steps Grid */}
-          <div className="relative z-10 mt-10 grid w-full grid-cols-1 gap-x-[66px] gap-y-[52px] lg:grid-cols-2">
+          <div className="relative z-10 mt-2 grid w-full grid-cols-1 justify-items-center gap-x-6 gap-y-5 sm:mt-4 sm:gap-y-6 lg:mt-10 lg:grid-cols-2 lg:justify-items-stretch lg:gap-x-[66px] lg:gap-y-[52px]">
             {steps.map((step) => (
               <div
                 key={step.number}
-                className="group relative isolate flex h-[234px] w-full flex-col items-start gap-6 overflow-visible rounded-[20px] border border-[#8C704F]/70 bg-[#231F20] px-6 py-7 transition-all duration-300 hover:-translate-y-2 hover:border-[#FF8A3D]/80 hover:shadow-[0_12px_35px_rgba(255,138,61,0.13)] sm:px-10 sm:py-8">
-                {/* Card Background Image */}
+                className="group relative isolate flex min-h-[190px] w-full max-w-[420px] flex-col items-start gap-4 overflow-visible rounded-[14px] border border-[#8C704F]/70 bg-[#231F20] px-5 py-5 transition-all duration-300 hover:-translate-y-2 hover:border-[#FF8A3D]/80 hover:shadow-[0_12px_35px_rgba(255,138,61,0.13)] sm:min-h-[205px] sm:gap-5 sm:rounded-[16px] sm:px-7 sm:py-6 lg:h-[234px] lg:min-h-0 lg:max-w-none lg:gap-6 lg:rounded-[20px] lg:px-10 lg:py-8">
+                {/* Card Background */}
                 <div
-                  className="pointer-events-none absolute inset-0 z-0 rounded-[20px] bg-[url('/images/howitworks/bg-abstract.png')] bg-repeat bg-left-top opacity-40 transition-opacity duration-500 group-hover:opacity-70"
+                  className="pointer-events-none absolute inset-0 z-0 rounded-[14px] bg-[url('/images/howitworks/bg-abstract.png')] bg-left-top bg-repeat opacity-40 transition-opacity duration-500 group-hover:opacity-70 sm:rounded-[16px] lg:rounded-[20px]"
                   aria-hidden="true"
                 />
 
                 {/* Step Number */}
-                <span className="absolute -left-[17px] top-[30px] z-20 flex h-[28px] min-w-[30px] items-center justify-center rounded-r-[4px] bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-1 text-[14px] font-semibold text-white shadow-[0_2px_8px_rgba(255,138,61,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_3px_15px_rgba(255,138,61,0.55)]">
+                <span className="absolute -left-[12px] top-5 z-20 flex h-[25px] min-w-[26px] items-center justify-center rounded-r-[4px] bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-1 text-[12px] font-semibold text-white shadow-[0_2px_8px_rgba(255,138,61,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_3px_15px_rgba(255,138,61,0.55)] sm:-left-[15px] sm:top-6 sm:h-[27px] sm:min-w-[28px] sm:text-[13px] lg:-left-[17px] lg:top-[30px] lg:h-[28px] lg:min-w-[30px] lg:text-[14px]">
                   {step.number}
                 </span>
 
                 {/* Card Content */}
-                <div className="relative z-10 flex w-full flex-col gap-3">
-                  <h3 className="text-[20px] font-semibold leading-[1.4] text-white transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#FFB36B]">
+                <div className="relative z-10 flex w-full flex-col gap-2 sm:gap-3">
+                  <h3 className="text-[17px] font-semibold leading-[1.4] text-white transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#FFB36B] sm:text-[19px] lg:text-[20px]">
                     {step.title}
                   </h3>
 
-                  <p className="max-w-[530px] text-[13px] font-medium leading-[1.5] text-[#D2D2D2] transition-colors duration-300 group-hover:text-white">
+                  <p className="max-w-[530px] text-[12px] font-medium leading-[1.5] text-[#D2D2D2] transition-colors duration-300 group-hover:text-white sm:text-[13px]">
                     {step.description}
                   </p>
                 </div>
@@ -125,7 +121,7 @@ export default function HowItWorks() {
                 {/* Card Button */}
                 <button
                   type="button"
-                  className={`group/button relative z-10 inline-flex h-[56px] items-center justify-center gap-2 rounded-[12px] border px-7 py-3 text-[14px] font-semibold transition-all duration-300 hover:-translate-y-1 active:translate-y-0 active:scale-[0.97] ${
+                  className={`group/button relative z-10 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-[9px] border px-4 py-2 text-[11px] font-semibold transition-all duration-300 hover:-translate-y-1 active:translate-y-0 active:scale-[0.97] sm:min-h-[48px] sm:rounded-[10px] sm:px-5 sm:text-[12px] lg:h-[56px] lg:min-h-0 lg:rounded-[12px] lg:px-7 lg:py-3 lg:text-[14px] ${
                     step.primary
                       ? "border-[#FFB36B] bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] text-white shadow-[0_4px_4px_rgba(255,138,61,0.16),0_12px_24px_rgba(255,138,61,0.2),inset_0_1px_16px_2px_rgba(255,237,219,0.45)] hover:brightness-110 hover:shadow-[0_8px_28px_rgba(255,138,61,0.35)]"
                       : "border-[#C8A15D]/80 bg-transparent text-[#FF8A3D] hover:border-[#FF8A3D] hover:bg-[#FF8A3D]/10 hover:shadow-[0_6px_20px_rgba(255,138,61,0.12)]"
@@ -143,10 +139,10 @@ export default function HowItWorks() {
           </div>
 
           {/* Get Started Button */}
-          <div className="relative z-10 mt-10 flex w-full justify-center">
+          <div className="relative z-10 mt-2 flex w-full justify-center sm:mt-4 lg:mt-10">
             <button
               type="button"
-              className="group inline-flex h-[56px] w-[170px] items-center justify-center gap-2 rounded-[12px] border border-[#FFB36B] bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-7 py-3 text-[14px] font-semibold text-white shadow-[0_4px_4px_rgba(255,138,61,0.16),0_24px_32px_rgba(255,138,61,0.2),inset_0_1px_16px_2px_rgba(255,237,219,0.45)] transition-all duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-[0_8px_30px_rgba(255,138,61,0.4)] active:translate-y-0 active:scale-[0.97]">
+              className="group inline-flex h-[46px] w-[150px] items-center justify-center gap-2 rounded-[10px] border border-[#FFB36B] bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-5 py-2 text-[12px] font-semibold text-white shadow-[0_4px_4px_rgba(255,138,61,0.16),0_24px_32px_rgba(255,138,61,0.2),inset_0_1px_16px_2px_rgba(255,237,219,0.45)] transition-all duration-300 hover:-translate-y-1 hover:brightness-110 hover:shadow-[0_8px_30px_rgba(255,138,61,0.4)] active:translate-y-0 active:scale-[0.97] sm:h-[50px] sm:w-[160px] sm:text-[13px] lg:h-[56px] lg:w-[170px] lg:rounded-[12px] lg:px-7 lg:py-3 lg:text-[14px]">
               <span>Get Started</span>
               <ArrowUpRight
                 size={17}

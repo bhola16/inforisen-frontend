@@ -1,4 +1,5 @@
 import Navbar from "@/components/layout/Navbar";
+import Advantages from "@/components/sections/Advantages";
 import AffiliateChildPanel from "@/components/sections/AffiliateChildPanel ";
 import BlogSection from "@/components/sections/BlogSection";
 import Countries from "@/components/sections/CountryCard";
@@ -27,12 +28,11 @@ export default function Home() {
       <PaymentMethods />
       <KeyFeatures />
       <StoryBehind/>
-
+      <Advantages/>
       <WhoCanBenefit/>
       <AffiliateChildPanel />
       <WhyChooseUs />
       <KeyFeatures />
-
       <Testimonials />
       <Countries />
       <FAQSection />

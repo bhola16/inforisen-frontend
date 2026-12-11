@@ -56,14 +56,14 @@ const KeyFeatures = () => {
   return (
     <section className="relative mx-auto max-w-[1920px] overflow-hidden bg-[#0A0807] text-white">
       {/* Main Section Container */}
-      <div className="relative mx-auto flex min-h-[914px] w-full max-w-[1920px] items-center justify-center bg-[url('/images/features/main-bg.jpg')] bg-cover bg-center bg-no-repeat px-5 py-[79px] sm:px-8 lg:px-12 2xl:px-[260px]">
+      <div className="relative mx-auto flex min-h-0 w-full max-w-[1920px] items-center justify-center bg-[url('/images/features/main-bg.jpg')] bg-cover bg-center bg-no-repeat px-4 py-14 sm:px-6 sm:py-16 md:px-8 lg:min-h-[914px] lg:px-12 lg:py-[79px] 2xl:px-[260px]">
         {/* Ambient Orange Side Glows */}
         <div className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-[#FF8A3D]/10 blur-[130px]" />
 
         <div className="pointer-events-none absolute -right-32 top-1/3 h-[420px] w-[420px] rounded-full bg-[#FF8A3D]/10 blur-[130px]" />
 
         {/* Content Container */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col items-center justify-between gap-10 lg:min-h-[666px] lg:gap-[60px]">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col items-center justify-between gap-8 sm:gap-10 lg:min-h-[666px] lg:gap-[60px]">
           {/* Top Header Block */}
           <div className="flex w-full flex-col items-center text-center">
             {/* Decorative Stars */}
@@ -79,18 +79,18 @@ const KeyFeatures = () => {
             </div>
 
             {/* Badge */}
-            <div className="mt-2 inline-flex h-[28px] min-w-[127px] items-center justify-center gap-[10px] rounded-[8px] border border-[#8F542E] bg-[#231F20] px-[16px] py-[6px] text-[12px] font-semibold leading-none tracking-[0.15em] text-[#FF8A3D] transition-all duration-300 hover:border-[#FF8A3D] hover:bg-[#2D211B]">
+            <div className="mt-2 inline-flex h-[26px] min-w-[120px] items-center justify-center gap-[10px] rounded-[8px] border border-[#8F542E] bg-[#231F20] px-[14px] py-[6px] text-[10px] font-semibold leading-none tracking-[0.15em] text-[#FF8A3D] transition-all duration-300 hover:border-[#FF8A3D] hover:bg-[#2D211B] sm:h-[28px] sm:min-w-[127px] sm:px-[16px] sm:text-[12px]">
               Key Features
             </div>
 
             {/* Heading */}
-            <h2 className="mt-4 text-center font-mono text-[22px] font-medium leading-[140%] tracking-[-0.04em] text-white transition-transform duration-300 hover:-translate-y-[2px] sm:text-[28px]">
+            <h2 className="mt-3 text-center font-mono text-[20px] font-medium leading-[140%] tracking-[-0.04em] text-white transition-transform duration-300 hover:-translate-y-[2px] sm:mt-4 sm:text-[24px] lg:text-[28px]">
               Key Features of{" "}
               <span className="text-[#FF8A3D]">Our SMM Panel</span>
             </h2>
 
             {/* Subtitle */}
-            <p className="mt-3 w-full max-w-[575px] text-center text-[13px] font-medium leading-[150%] tracking-normal text-[#D2D2D2] sm:text-[14px]">
+            <p className="mt-2 w-full max-w-[575px] text-center text-[12px] font-medium leading-[150%] tracking-normal text-[#D2D2D2] sm:mt-3 sm:text-[13px] lg:text-[14px]">
               From API integration to drip-feed control, every feature in our
               SMM panel is built to give resellers, creators, and agencies full
               control over how their orders run.
@@ -98,31 +98,31 @@ const KeyFeatures = () => {
           </div>
 
           {/* Feature Cards */}
-          <div className="grid w-full grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-[20px]">
+          <div className="grid w-full grid-cols-1 justify-items-center gap-4 sm:gap-5 md:grid-cols-1 lg:grid-cols-3 lg:justify-items-stretch lg:gap-[20px]">
             {visibleFeatures.map((feature) => (
               <div
                 key={feature.title}
-                className="group/card flex h-full w-full flex-col rounded-[20px] border-[4px] border-[#8F542E]/75 bg-[#1B1918]/95 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF8A3D] hover:shadow-[0_12px_35px_rgba(255,138,61,0.12)] sm:p-[28px] lg:min-h-[361px] lg:max-w-[446px]">
+                className="group/card flex h-full w-full max-w-[380px] flex-col rounded-[16px] border-[3px] border-[#8F542E]/75 bg-[#1B1918]/95 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF8A3D] hover:shadow-[0_12px_35px_rgba(255,138,61,0.12)] sm:max-w-[420px] sm:rounded-[18px] sm:border-[4px] sm:p-5 lg:min-h-[361px] lg:max-w-[446px] lg:rounded-[20px] lg:p-[28px]">
                 {/* Inner Card Content */}
-                <div className="flex h-full w-full flex-col items-start gap-5 sm:gap-[24px]">
+                <div className="flex h-full w-full flex-col items-start gap-3 sm:gap-5 lg:gap-[24px]">
                   {/* Icon Box */}
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[16px] border-[2px] border-[#8F542E]/80 bg-[#252220] p-3 shadow-inner transition-all duration-300 group-hover/card:border-[#FF8A3D] group-hover/card:bg-[#30251F]">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] border-[2px] border-[#8F542E]/80 bg-[#252220] p-2.5 shadow-inner transition-all duration-300 group-hover/card:border-[#FF8A3D] group-hover/card:bg-[#30251F] sm:h-14 sm:w-14 sm:rounded-[14px] sm:p-3 lg:h-16 lg:w-16 lg:rounded-[16px]">
                     <Image
                       src={feature.icon}
                       alt={feature.title}
                       width={40}
                       height={40}
-                      className="h-10 w-10 object-contain transition-transform duration-300 group-hover/card:scale-110"
+                      className="h-8 w-8 object-contain transition-transform duration-300 group-hover/card:scale-110 sm:h-9 sm:w-9 lg:h-10 lg:w-10"
                     />
                   </div>
 
                   {/* Text Container */}
-                  <div className="flex w-full min-w-0 flex-col gap-[8px]">
-                    <h3 className="text-[18px] font-semibold leading-[150%] tracking-[0%] text-[#FF8A3D] transition-colors duration-300 group-hover/card:text-[#FFB36B] sm:text-[20px]">
+                  <div className="flex w-full min-w-0 flex-col gap-1.5 sm:gap-[8px]">
+                    <h3 className="text-[16px] font-semibold leading-[150%] tracking-[0%] text-[#FF8A3D] transition-colors duration-300 group-hover/card:text-[#FFB36B] sm:text-[18px] lg:text-[20px]">
                       {feature.title}
                     </h3>
 
-                    <p className="break-words text-[13px] font-medium leading-[150%] tracking-normal text-[#D2D2D2] transition-colors duration-300 group-hover/card:text-white sm:text-[14px]">
+                    <p className="break-words text-[12px] font-medium leading-[150%] tracking-normal text-[#D2D2D2] transition-colors duration-300 group-hover/card:text-white sm:text-[13px] lg:text-[14px]">
                       {feature.description}
                     </p>
                   </div>
@@ -132,7 +132,7 @@ const KeyFeatures = () => {
           </div>
 
           {/* Bottom Carousel Navigation */}
-          <div className="flex items-center justify-center gap-4">
+          <div className="flex items-center justify-center gap-3 sm:gap-4">
             {/* Previous Button */}
             <button
               type="button"

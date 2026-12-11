@@ -75,13 +75,13 @@ const linkClass =
 
 const Footer = () => {
   return (
-    <footer className="relative isolate mx-auto flex w-full max-w-[1920px] flex-col justify-between overflow-hidden bg-[#06030F] pt-[100px] text-white lg:min-h-[800px] lg:gap-[120px]">
+    <footer className="relative isolate mx-auto flex w-full max-w-[1920px] flex-col justify-between overflow-hidden bg-[#06030F] pt-[70px] text-white sm:pt-[100px] lg:min-h-[800px] lg:gap-[120px]">
       {/* Main Footer Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col gap-y-[34px] px-5 sm:px-8 lg:min-h-[429px] lg:px-0">
-        {/* Bottom Wordmark & Light Effect */}
-        <div className="flex w-full flex-col items-start justify-between gap-8 border-b border-[#FF8A3D]/50 pb-[24px] lg:min-h-[147px] lg:flex-row lg:items-start">
+        {/* Brand & Social Media */}
+        <div className="flex w-full flex-col items-center justify-between gap-8 border-b border-[#FF8A3D]/50 pb-[24px] text-center lg:min-h-[147px] lg:flex-row lg:items-start lg:text-left">
           {/* Brand Introduction */}
-          <div className="flex max-w-[480px] flex-col gap-3">
+          <div className="flex w-full max-w-[480px] flex-col items-center gap-3 lg:items-start">
             <Link href="/#home" className="w-fit">
               <Image
                 src="/images/palenservices/inforisen-logo.png"
@@ -100,12 +100,12 @@ const Footer = () => {
           </div>
 
           {/* Social Media */}
-          <div className="flex flex-col items-start gap-3 p-2">
+          <div className="flex flex-col items-center gap-3 p-2 lg:items-start">
             <span className="font-sans text-[18px] font-medium leading-[150%] text-[#FF8A3D]">
               Follow Us On Social Media
             </span>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               {socialLinks.map((item) => (
                 <Link
                   key={item.name}
@@ -130,10 +130,10 @@ const Footer = () => {
         </div>
 
         {/* Navigation Columns */}
-        <div className="grid w-full grid-cols-1 gap-10 sm:grid-cols-2 lg:min-h-[265px] lg:grid-cols-[254px_repeat(4,minmax(0,1fr))] lg:gap-8">
+        <div className="grid w-full grid-cols-1 justify-items-center gap-10 text-center sm:grid-cols-2 sm:gap-x-8 lg:min-h-[265px] lg:grid-cols-[254px_repeat(4,minmax(0,1fr))] lg:justify-items-stretch lg:gap-8 lg:text-left">
           {/* Address & Email */}
-          <div className="flex w-full max-w-[254px] flex-col gap-[20px] lg:min-h-[161px]">
-            <div className="flex flex-col gap-2">
+          <div className="flex w-full max-w-[254px] flex-col items-center gap-[20px] lg:items-start">
+            <div className="flex flex-col items-center gap-2 lg:items-start">
               <h3 className={headingClass}>Address</h3>
 
               <p className={linkClass}>
@@ -141,7 +141,7 @@ const Footer = () => {
               </p>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col items-center gap-1.5 lg:items-start">
               <h3 className={headingClass}>Email</h3>
 
               <a href="mailto:info@dummy.com" className={linkClass}>
@@ -151,10 +151,10 @@ const Footer = () => {
           </div>
 
           {/* Quick Links */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col items-center gap-3 lg:items-start">
             <h3 className={headingClass}>Quick Links</h3>
 
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col items-center gap-2.5 lg:items-start">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className={linkClass}>
@@ -166,10 +166,10 @@ const Footer = () => {
           </div>
 
           {/* Help */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col items-center gap-3 lg:items-start">
             <h3 className={headingClass}>Help</h3>
 
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col items-center gap-2.5 lg:items-start">
               {helpLinks.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className={linkClass}>
@@ -181,10 +181,10 @@ const Footer = () => {
           </div>
 
           {/* Our Services */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col items-center gap-3 lg:items-start">
             <h3 className={headingClass}>Our Services</h3>
 
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col items-center gap-2.5 lg:items-start">
               {ourServices.map((service) => (
                 <li key={service.label}>
                   <Link href={service.href} className={linkClass}>
@@ -196,10 +196,10 @@ const Footer = () => {
           </div>
 
           {/* Service Area */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col items-center gap-3 lg:items-start">
             <h3 className={headingClass}>Service Area</h3>
 
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col items-center gap-2.5 lg:items-start">
               {serviceAreas.map((area) => (
                 <li key={area.label}>
                   <Link href={area.href} className={linkClass}>
@@ -212,13 +212,13 @@ const Footer = () => {
         </div>
 
         {/* Copyright & Legal Links */}
-        <div className="flex w-full flex-col items-start justify-between gap-3 pt-2 sm:flex-row sm:items-center lg:min-h-[21px]">
-          <p className="font-sans text-[12px] font-normal leading-[150%] text-[#D2D2D2] sm:max-w-[672px] sm:text-[13px]">
+        <div className="flex w-full flex-col items-center justify-between gap-4 pt-2 text-center lg:min-h-[21px] sm:flex-row sm:items-center sm:text-left">
+          <p className="w-full font-sans text-[12px] font-normal leading-[150%] text-[#D2D2D2] sm:max-w-[672px] sm:text-[13px]">
             © Copyright 2026 inforisen | Owned and Operated by IT ORM | Trade
             License (TRAD/CHTG/001212/2025)
           </p>
 
-          <div className="flex items-center gap-6">
+          <div className="flex w-full flex-wrap items-center justify-center gap-4 sm:w-auto sm:justify-end sm:gap-6">
             <Link href="/privacy-policy" className={linkClass}>
               Privacy Policy
             </Link>
@@ -231,7 +231,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Wordmark & Light Effect */}
-      <div className="relative z-10 flex h-[200px] w-full max-w-[1920px] flex-col items-center justify-end overflow-hidden sm:h-[260px] lg:h-[280px]">
+      <div className="relative z-10 flex h-[180px] w-full max-w-[1920px] flex-col items-center justify-end overflow-hidden sm:h-[260px] lg:h-[280px]">
         <div className="relative z-10 mb-8 flex justify-center lg:mb-14">
           <Image
             src="/images/palenservices/inforisen-logo.png"
@@ -255,7 +255,6 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Background Radial Gradient */}
       {/* Background Radial Gradient */}
       <div
         aria-hidden="true"
